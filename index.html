@@ -1,0 +1,3474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Locus Aura — Ecossistema Imobiliário</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ═══ LOCUS AURA — MANUAL DE IDENTIDADE VISUAL v2.5 ═══
+     Slate Dark  #050F1F  — Primária / Autoridade
+     Emerald     #00BC9C  — Acento / Tecnologia
+     Deep Navy   #1A2530  — Textos / Contrastes
+     Off-White   #E0F0FF  — Background / Respiro
+  ═══════════════════════════════════════════════════════ */
+  :root {
+    /* ── Paleta Oficial ── */
+    --slate:       #050F1F;
+    --slate-dark:  #020910;
+    --slate-light: #1A2530;
+    --slate-muted: #3d5166;
+    --emerald:     #00BC9C;
+    --emerald-dim: #00a888;
+    --emerald-glow:rgba(0,188,156,0.18);
+    --navy:        #1A2530;
+    --off-white:   #E0F0FF;
+
+    /* ── Semânticos ── */
+    --bg:          #E0F0FF;
+    --bg-card:     #ffffff;
+    --bg-panel:    #d4e8f8;
+    --bg-input:    #f6faff;
+    --text:        #1A2530;
+    --text-muted:  #3d5166;
+    --text-light:  #6b8197;
+    --accent:      #00BC9C;
+    --success:     #059669;
+    --error:       #dc2626;
+    --border:      rgba(26,37,48,0.14);
+    --border-em:   rgba(0,188,156,0.35);
+    --shadow:      0 2px 14px rgba(5,15,31,0.10);
+    --shadow-lg:   0 8px 36px rgba(5,15,31,0.18);
+    --radius:      12px;
+    --radius-sm:   8px;
+    --glow:        0 0 20px rgba(0,188,156,0.22);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+  }
+
+  h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+  /* ── PAGES ── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ── NAVBAR ── */
+  .navbar {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .navbar-brand .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--slate);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+  }
+  .navbar-brand span {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--slate-dark);
+  }
+  .navbar-actions { display: flex; align-items: center; gap: 12px; }
+  .nav-icon-btn {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    transition: background .2s;
+  }
+  .nav-icon-btn:hover { background: var(--bg-panel); }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--slate);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--slate-dark); }
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--slate);
+    color: var(--slate);
+  }
+  .btn-outline:hover { background: var(--slate); color: white; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--slate);
+    padding: 8px 14px;
+  }
+  .btn-ghost:hover { background: var(--bg-panel); }
+  .btn-danger {
+    background: transparent;
+    color: var(--error);
+    border: 1.5px solid var(--error);
+  }
+  .btn-danger:hover { background: var(--error); color: white; }
+  .btn-lg { padding: 13px 28px; font-size: 15px; }
+  .btn-sm { padding: 7px 14px; font-size: 13px; }
+  .btn-full { width: 100%; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ── INPUTS ── */
+  .form-group { margin-bottom: 18px; }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg-card);
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-control:focus { border-color: var(--slate); }
+  .form-control::placeholder { color: var(--text-light); }
+  select.form-control { cursor: pointer; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card-body { padding: 20px; }
+
+  /* ── PROPERTY CARD ── */
+  .property-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+  }
+  .property-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .property-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    background: var(--bg-panel);
+  }
+  .property-card-body { padding: 14px; }
+  .property-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .property-card-location {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .property-card-price {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--slate);
+    margin-bottom: 10px;
+  }
+  .property-card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .badge {
+    background: var(--bg-panel);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  /* ── GRID ── */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+  /* ── ALERTS ── */
+  .alert {
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+  .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+  .alert-info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+
+  /* ── MODAL / POPUP ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.hidden { display: none; }
+  .modal {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    max-width: 480px;
+    width: 100%;
+    padding: 32px;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    background: none; border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  /* ── AUTH PAGES ── */
+  .auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: var(--bg);
+  }
+  .auth-logo {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  .auth-logo h1 {
+    font-size: 32px;
+    color: var(--slate-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .auth-logo .logo-icon {
+    width: 42px; height: 42px;
+    background: var(--slate);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 22px;
+  }
+  .auth-subtitle {
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 14px;
+  }
+  .auth-box {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 500px;
+    overflow: hidden;
+  }
+  .role-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+  }
+  .role-btn {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    border: none;
+    background: var(--bg);
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    transition: all .2s;
+    border-bottom: 3px solid transparent;
+  }
+  .role-btn .role-icon { font-size: 28px; }
+  .role-btn.active {
+    background: var(--bg-card);
+    color: var(--slate);
+    border-bottom-color: var(--slate);
+  }
+  .auth-form { padding: 28px; }
+  .auth-footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .auth-footer a { color: var(--slate); text-decoration: none; font-weight: 500; }
+
+  /* ── HOMEPAGE ── */
+  .hero {
+    background: var(--bg-card);
+    padding: 60px 40px 50px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero h1 {
+    font-size: 40px;
+    color: var(--slate-dark);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 28px;
+  }
+  .hero-search {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto 16px;
+    gap: 0;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 2px solid var(--emerald);
+    box-shadow: var(--shadow);
+  }
+  .hero-search input {
+    flex: 1;
+    padding: 14px 18px;
+    border: none;
+    outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+  }
+  .hero-search button {
+    padding: 14px 22px;
+    background: var(--slate);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    transition: background .2s;
+    white-space: nowrap;
+  }
+  .hero-search button:hover { background: var(--slate-dark); }
+
+  .suggestions-section { padding: 36px 40px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--slate-dark);
+    margin-bottom: 20px;
+  }
+  .carousel-wrapper { position: relative; }
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--slate);
+    z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow);
+    transition: background .2s;
+  }
+  .carousel-btn:hover { background: var(--slate); color: white; }
+  .carousel-btn.prev { left: -20px; }
+  .carousel-btn.next { right: -20px; }
+  .carousel-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 4px;
+  }
+
+  /* ── FILTER PANEL (slide-in) ── */
+  .filter-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.3);
+    z-index: 200;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .filter-overlay.hidden { display: none; }
+  .filter-panel {
+    background: var(--bg-card);
+    width: 440px;
+    max-width: 95vw;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 32px;
+    box-shadow: -4px 0 24px rgba(0,0,0,0.12);
+  }
+  .filter-panel h2 {
+    font-size: 22px;
+    margin-bottom: 24px;
+    color: var(--slate-dark);
+  }
+  .filter-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+  .filter-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* ── IMOVEL DETAIL ── */
+  .detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 0;
+    min-height: calc(100vh - 64px);
+  }
+  .detail-left { padding: 32px 40px; overflow-y: auto; }
+  .detail-right {
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border);
+    padding: 32px;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+  .detail-gallery-main {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    background: var(--bg-panel);
+  }
+  .detail-gallery-thumbs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .detail-gallery-thumbs img {
+    width: 70px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color .2s;
+  }
+  .detail-gallery-thumbs img.active { border-color: var(--slate); }
+  .detail-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .spec-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .spec-item span:first-child { font-size: 18px; }
+  .fav-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: 'DM Sans', sans-serif;
+    transition: all .2s;
+  }
+  .fav-btn:hover, .fav-btn.active { border-color: #e74c3c; color: #e74c3c; }
+  .interest-form h2 {
+    font-size: 24px;
+    color: var(--slate-dark);
+    margin-bottom: 24px;
+  }
+
+  /* ── CLIENT DASHBOARD ── */
+  .client-menu {
+    min-height: calc(100vh - 64px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+  }
+  .client-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 160px);
+    gap: 24px;
+  }
+  .menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .menu-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--bg-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    transition: all .2s;
+    box-shadow: var(--shadow);
+  }
+  .menu-item:hover .menu-circle {
+    background: var(--slate);
+    border-color: var(--slate);
+    color: white;
+    transform: scale(1.05);
+    box-shadow: var(--shadow-lg);
+  }
+  .menu-item-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ── PRO DASHBOARD ── */
+  .pro-content { padding: 32px 40px; }
+  .pro-page-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .pro-page-title h1 {
+    font-size: 26px;
+    color: var(--slate-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .kpi-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--slate);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .kpi-label { font-size: 12px; color: var(--text-muted); }
+
+  .dashboard-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .dashboard-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .dashboard-panel h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--slate-dark);
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .funnel-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--bg-panel);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .funnel-bar {
+    height: 6px;
+    background: var(--slate-muted);
+    border-radius: 3px;
+    margin-top: 4px;
+    transition: width .5s;
+  }
+  .comissao-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--bg-panel);
+    font-size: 13px;
+  }
+  .comissao-row strong { color: var(--slate); font-size: 15px; }
+
+  /* ── LEADS ── */
+  .leads-list { margin-top: 8px; }
+  .lead-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    box-shadow: var(--shadow);
+    transition: box-shadow .2s;
+  }
+  .lead-item:hover { box-shadow: var(--shadow-lg); }
+  .lead-name { font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .lead-info { font-size: 12px; color: var(--text-muted); display: flex; gap: 12px; flex-wrap: wrap; }
+  .lead-status {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--bg-panel);
+    color: var(--slate);
+    white-space: nowrap;
+  }
+
+  /* ── KANBAN ── */
+  .kanban-board {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 20px;
+  }
+  .kanban-column {
+    background: var(--bg-panel);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    width: 220px;
+    min-width: 220px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kanban-col-header {
+    text-align: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .kanban-col-title { font-weight: 600; font-size: 14px; color: var(--slate-dark); }
+  .kanban-col-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .kanban-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    box-shadow: var(--shadow);
+    cursor: grab;
+    font-size: 13px;
+    color: var(--text);
+    transition: box-shadow .2s;
+  }
+  .kanban-card:hover { box-shadow: var(--shadow-lg); }
+
+  /* ── SIMULADOR ── */
+  .simulador-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 64px);
+    padding: 40px;
+  }
+  .simulador-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: var(--shadow-lg);
+  }
+  .sim-result-card {
+    background: var(--bg-panel);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sim-result-label { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+  .sim-result-value { font-size: 18px; font-weight: 700; color: var(--slate); }
+  .sim-small-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .sim-small-card {
+    background: var(--bg-panel);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    text-align: center;
+  }
+  .sim-note { font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── PROFILE CENTERED ── */
+  .profile-page {
+    padding: 40px;
+    max-width: 700px;
+    margin: 0 auto;        /* 1.1 FIX: centra horizontalmente */
+  }
+  .profile-avatar-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .profile-avatar {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: var(--bg-panel);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    color: var(--slate-light);
+    position: relative;
+    cursor: pointer;
+    border: 3px solid var(--border);
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .profile-avatar:hover { border-color: var(--slate); }
+  .profile-avatar img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    position: absolute; inset: 0;
+    border-radius: 50%;
+  }
+  .profile-avatar-label {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    background: rgba(0,0,0,0.55);
+    color: white;
+    padding: 3px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .profile-avatar:hover .profile-avatar-label { opacity: 1; }
+
+  /* ── KPI CARDS CLICÁVEIS ── */
+  .kpi-card {
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+  }
+  .kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--slate-muted);
+  }
+
+  /* ── FILTER TAG CLICÁVEL ── */
+  .filter-tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--slate);
+    color: white;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: background .2s;
+  }
+  .filter-tag-pill:hover { background: var(--slate-dark); }
+
+  /* ── KANBAN DRAG OVER ── */
+  .kanban-column.drag-over {
+    background: #d9e8f5;
+    border-color: var(--slate);
+  }
+  .kanban-card.dragging { opacity: 0.4; }
+
+  /* ── UPLOAD DROP ZONE ACTIVE ── */
+  .upload-area.drag-active {
+    border-color: var(--slate);
+    background: #eaf2fb;
+  }
+
+  /* ── SPECIALISTS ── */
+  .specialist-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .specialist-avatar {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--bg-panel);
+    margin: 0 auto 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--slate-light);
+  }
+  .specialist-name { font-weight: 600; margin-bottom: 6px; }
+  .specialist-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+
+  /* ── PROFILE ── */
+  .profile-page { padding: 40px; max-width: 700px; }
+  .profile-avatar-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+  }
+  .profile-avatar {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: var(--bg-panel);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    color: var(--slate-light);
+    position: relative;
+    cursor: pointer;
+    border: 3px solid var(--border);
+  }
+  .profile-avatar-label {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    background: var(--slate);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  /* ── AI RESULT ── */
+  .ai-result-page { padding: 40px; text-align: center; }
+  .ai-result-msg {
+    font-size: 20px;
+    font-family: 'Playfair Display', serif;
+    color: var(--slate-dark);
+    max-width: 600px;
+    margin: 0 auto 32px;
+    line-height: 1.5;
+  }
+  .ai-result-footer {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .specialist-popup {
+    position: fixed;
+    right: 0; top: 0; bottom: 0;
+    width: 300px;
+    background: var(--bg-card);
+    border-left: 1px solid var(--border);
+    padding: 24px;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+    z-index: 50;
+  }
+  .specialist-popup.hidden { display: none; }
+  .specialist-popup h3 { font-size: 14px; color: var(--text-muted); margin-bottom: 16px; }
+
+  /* ── MISC ── */
+  .page-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .page-header h1 {
+    font-size: 26px;
+    color: var(--slate-dark);
+    cursor: pointer;
+  }
+  .search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .loading-spinner {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state .empty-icon { font-size: 48px; margin-bottom: 16px; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  .checkbox-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--text-muted); }
+  .checkbox-row input { margin-top: 2px; }
+  .link { color: var(--slate); cursor: pointer; text-decoration: none; font-weight: 500; }
+  .link:hover { text-decoration: underline; }
+
+  /* Notification toast */
+  .toast {
+    position: fixed;
+    top: 80px; right: 20px;
+    background: var(--slate-dark);
+    color: white;
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    z-index: 9999;
+    box-shadow: var(--shadow-lg);
+    transition: opacity .3s;
+  }
+  .toast.hidden { opacity: 0; pointer-events: none; }
+
+  /* Anuncio form */
+  .anuncio-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 32px 40px; }
+  .upload-area {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 13px;
+    gap: 8px;
+    margin-bottom: 12px;
+    transition: border-color .2s;
+  }
+  .upload-area:hover { border-color: var(--slate); }
+  .upload-area .upload-icon { font-size: 36px; }
+  .thumb-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .thumb-placeholder {
+    width: 60px; height: 50px;
+    background: var(--bg-panel);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    color: var(--text-light);
+    position: relative;
+    border: 1px solid var(--border);
+  }
+  .thumb-x {
+    position: absolute;
+    top: -4px; right: -4px;
+    background: var(--error);
+    color: white;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    font-size: 9px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+
+  @media (max-width: 900px) {
+    .grid-4, .carousel-grid { grid-template-columns: repeat(2, 1fr); }
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    .detail-layout { grid-template-columns: 1fr; }
+    .detail-right { position: static; height: auto; }
+    .client-menu-grid { grid-template-columns: repeat(2, 160px); }
+    .anuncio-layout { grid-template-columns: 1fr; }
+  }
+
+  /* ══ BRAND EXTRAS ══ */
+  .link, .auth-footer a { color: var(--emerald) !important; }
+  .role-btn.active { color: var(--emerald); border-bottom-color: var(--emerald); }
+  .form-control:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(0,188,156,0.14); }
+  .hero-search { border-color: var(--emerald); box-shadow: 0 0 24px rgba(0,188,156,0.12); }
+  .kpi-card:hover { border-color: var(--emerald); box-shadow: var(--shadow-lg); }
+  .property-card-price { color: var(--emerald) !important; }
+  .kpi-value { color: var(--emerald) !important; }
+  .detail-gallery-thumbs img.active { border-color: var(--emerald); }
+  .fav-btn:hover, .fav-btn.active { border-color: var(--error); color: var(--error); }
+  .lead-status { background: rgba(0,188,156,0.12); color: var(--emerald); border:1px solid rgba(0,188,156,0.3); }
+  .kanban-col-title { color: var(--navy); }
+  .filter-tag-pill { background: var(--emerald); color: white; }
+  .filter-tag-pill:hover { background: var(--emerald-dim); }
+  .sim-result-value { color: var(--emerald); }
+  .navbar-brand:hover { opacity: 0.85; }
+  .carousel-btn:hover { background: var(--emerald); border-color: var(--emerald); color: white; }
+  .btn-outline { border-color: var(--emerald) !important; color: var(--emerald) !important; }
+  .btn-outline:hover { background: var(--emerald) !important; color: white !important; }
+
+  /* Profile centralizado */
+  .profile-page { padding:40px; max-width:680px; margin:0 auto; }
+  .profile-avatar-wrapper { display:flex; justify-content:center; margin-bottom:28px; }
+  .profile-avatar {
+    width:90px; height:90px; border-radius:50%;
+    background:var(--bg-panel); display:flex; align-items:center; justify-content:center;
+    font-size:36px; position:relative; cursor:pointer;
+    border:3px solid var(--border-em); overflow:hidden; transition:border-color .2s;
+  }
+  .profile-avatar:hover { border-color:var(--emerald); }
+  .profile-avatar-label {
+    position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+    font-size:9px; background:rgba(0,0,0,0.55); color:white;
+    padding:3px 8px; border-radius:3px; white-space:nowrap;
+    opacity:0; transition:opacity .2s;
+  }
+  .profile-avatar:hover .profile-avatar-label { opacity:1; }
+
+  /* Kanban card actions */
+  .kanban-card:hover { border-color: var(--border-em); }
+
+  /* Upload active */
+  .upload-area:hover, .upload-area.drag-active { border-color:var(--emerald); background:rgba(0,188,156,0.04); }
+
+  /* Page transition */
+  .page.active { animation: fadeUp .25s ease; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     STATE & ROUTER
+══════════════════════════════════════════════ -->
+<script>
+const API = 'https://locus-aura-backend.onrender.com';
+let currentUser = JSON.parse(sessionStorage.getItem('locus_user') || 'null');
+let currentImovel = null;
+let allImoveis = [];
+let filteredImoveis = [];
+let currentCarouselPage = 0;
+const ITEMS_PER_PAGE = 4;
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById(id);
+  if (pg) { pg.classList.add('active'); window.scrollTo(0,0); }
+}
+
+function toast(msg, ok=true) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = ok ? '#2d7d4f' : '#c0392b';
+  t.classList.remove('hidden');
+  setTimeout(() => t.classList.add('hidden'), 3000);
+}
+
+async function api(path, opts={}) {
+  const res = await fetch(API + path, {
+    headers: {'Content-Type':'application/json'},
+    ...opts
+  });
+  const json = await res.json().catch(() => ({}));
+  return {ok: res.ok, status: res.status, data: json};
+}
+
+function fmtBRL(v) {
+  return 'R$ ' + Number(v).toLocaleString('pt-BR', {minimumFractionDigits:0, maximumFractionDigits:0});
+}
+</script>
+
+<!-- Toast global -->
+<div class="toast hidden" id="toast"></div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: HOMEPAGE
+══════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-home'); loadImoveis()">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="btn btn-primary" onclick="showPage('page-login')">Login</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Encontre seu Imóvel Ideal!</h1>
+    <p>Use nossa busca inteligente por IA para encontrar a casa perfeita</p>
+    <div class="hero-search">
+      <input type="text" id="home-ia-input" placeholder="Ex.: Um apartamento silencioso que aceite animais..." onkeydown="if(event.key==='Enter') doIASearch()">
+      <button onclick="doIASearch()">🤖 Buscar por IA</button>
+    </div>
+    <button class="btn btn-outline" onclick="document.getElementById('filter-overlay').classList.remove('hidden')">+ Filtros detalhados</button>
+  </div>
+
+  <div class="suggestions-section">
+    <div class="section-title" id="home-section-label">Sugestões</div>
+    <div id="filter-tags" style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;"></div>
+    <div class="carousel-wrapper">
+      <button class="carousel-btn prev" onclick="carousel(-1)">‹</button>
+      <div class="carousel-grid" id="home-imoveis">
+        <div class="loading-spinner">Carregando imóveis...</div>
+      </div>
+      <button class="carousel-btn next" onclick="carousel(1)">›</button>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER PANEL -->
+<div class="filter-overlay hidden" id="filter-overlay" onclick="if(event.target===this) closeFilter()">
+  <div class="filter-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+      <h2>Filtros Avançados</h2>
+      <button class="btn btn-primary btn-sm" onclick="applyFilters()">Aplicar filtros</button>
+    </div>
+    <div class="filter-row-2" style="margin-bottom:16px;">
+      <div class="form-group">
+        <label class="form-label">Finalidade</label>
+        <select class="form-control" id="f-finalidade">
+          <option value="">Todos</option>
+          <option>Venda</option><option>Aluguel</option><option>Temporada</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tipo de Imóvel</label>
+        <select class="form-control" id="f-tipo">
+          <option value="">Todos</option>
+          <option>Casa</option><option>Apartamento</option><option>Loft</option><option>Terreno</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Endereço / Região</label>
+      <input class="form-control" id="f-localizacao" placeholder="Bairro, cidade ou CEP">
+    </div>
+    <p style="font-weight:500;font-size:13px;margin-bottom:12px;color:var(--text-muted);">Estrutura e Comodidades</p>
+    <div class="filter-row">
+      <div class="form-group"><label class="form-label">Quartos</label><input class="form-control" id="f-quartos" type="number" min="0" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Suítes</label><input class="form-control" id="f-suites" type="number" min="0" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Áreas de lazer</label><input class="form-control" id="f-lazer" type="number" min="0" placeholder="0"></div>
+    </div>
+    <div class="filter-row">
+      <div class="form-group"><label class="form-label">Salas</label><input class="form-control" id="f-salas" type="number" min="0" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Cozinhas</label><input class="form-control" id="f-cozinhas" type="number" min="0" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Vagas</label><input class="form-control" id="f-vagas" type="number" min="0" placeholder="0"></div>
+    </div>
+    <div class="filter-row">
+      <div class="form-group"><label class="form-label">Varandas</label><input class="form-control" id="f-varandas" type="number" min="0" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Andares</label><input class="form-control" id="f-andares" type="number" min="0" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Banheiros</label><input class="form-control" id="f-banheiros" type="number" min="0" placeholder="0"></div>
+    </div>
+    <div class="filter-row">
+      <div class="form-group"><label class="form-label">Tamanho (m²)</label><input class="form-control" id="f-tamanho" type="number" min="0" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Aceita pets?</label>
+        <select class="form-control" id="f-pets"><option value="">Todos</option><option value="true">Sim</option><option value="false">Não</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Condomínio (R$)</label><input class="form-control" id="f-cond" type="number" min="0" placeholder="0"></div>
+    </div>
+    <div class="filter-row-2">
+      <div class="form-group"><label class="form-label">Preço mínimo (R$)</label><input class="form-control" id="f-preco-min" type="number" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Preço máximo (R$)</label><input class="form-control" id="f-preco-max" type="number" placeholder="0"></div>
+    </div>
+    <button class="btn btn-ghost btn-full" onclick="clearFilters()">Limpar filtros</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: AI RESULT (PUBLIC)
+══════════════════════════════════════════════ -->
+<div class="page" id="page-ia-result">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-home')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <button class="btn btn-primary" onclick="showPage('page-login')">Login</button>
+  </nav>
+  <div class="ai-result-page" style="padding-bottom:100px;">
+    <p class="ai-result-msg" id="ia-msg">Encontrei os imóveis mais adequados para você!</p>
+    <div class="grid-3" id="ia-result-grid" style="max-width:900px;margin:0 auto;text-align:left;"></div>
+  </div>
+  <div class="ai-result-footer">
+    <button class="btn btn-outline" onclick="showPage('page-home')">← Realizar nova pesquisa</button>
+    <button class="btn btn-primary" onclick="document.getElementById('pub-specialist-popup').classList.remove('hidden')">Fale com um especialista!</button>
+  </div>
+  <!-- Specialist side panel -->
+  <div class="specialist-popup hidden" id="pub-specialist-popup">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3>Preencha e entraremos em contato em breve!</h3>
+      <button style="background:none;border:none;cursor:pointer;font-size:18px;" onclick="document.getElementById('pub-specialist-popup').classList.add('hidden')">✕</button>
+    </div>
+    <div class="form-group"><label class="form-label">Nome</label><input class="form-control" id="sp-nome" placeholder="Insira seu nome"></div>
+    <div class="form-group"><label class="form-label">Telefone</label><input class="form-control" id="sp-tel" placeholder="(00)0000-0000"></div>
+    <div class="form-group"><label class="form-label">E-mail</label><input class="form-control" id="sp-email" placeholder="email@gmail.com"></div>
+    <div class="form-group"><label class="form-label">Mensagem</label><textarea class="form-control" id="sp-msg" rows="3"></textarea></div>
+    <button class="btn btn-primary btn-full" onclick="sendSpecialistLead()">Enviar</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: IMOVEL DETAIL
+══════════════════════════════════════════════ -->
+<div class="page" id="page-imovel">
+  <nav class="navbar" id="imovel-nav">
+    <a class="navbar-brand" onclick="goBack()">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <button class="btn btn-primary" id="imovel-nav-btn" onclick="showPage('page-login')">Login</button>
+  </nav>
+  <div class="detail-layout">
+    <div class="detail-left" id="imovel-detail-left">
+      <!-- Filled dynamically -->
+    </div>
+    <div class="detail-right">
+      <div class="interest-form">
+        <h2>Tenho Interesse</h2>
+        <div id="imovel-alert"></div>
+        <div class="form-group"><label class="form-label">Nome</label><input class="form-control" id="int-nome" placeholder="Nome completo"></div>
+        <div class="form-group"><label class="form-label">E-mail</label><input class="form-control" id="int-email" placeholder="email@gmail.com"></div>
+        <div class="form-group"><label class="form-label">Telefone</label><input class="form-control" id="int-tel" placeholder="(00) 0000-0000"></div>
+        <div class="form-group"><label class="form-label">Mensagem</label><textarea class="form-control" id="int-msg" rows="3" placeholder="Quero saber mais sobre este imóvel..."></textarea></div>
+        <div class="checkbox-row" style="margin-bottom:16px;">
+          <input type="checkbox" id="int-lgpd">
+          <label for="int-lgpd">Aceito os Termos de Uso e autorizo o contato de corretores parceiros conforme a LGPD.</label>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="sendInteresse()">Solicitar informações</button>
+        <hr class="divider">
+        <p style="font-size:13px;color:var(--text-muted);">Ou entre em contato diretamente:</p>
+        <p style="margin-top:8px;"><a class="link" href="tel:00000000000">(00)0000-0000</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POPUP: Login para favoritar -->
+<div class="modal-overlay hidden" id="modal-fav">
+  <div class="modal" style="text-align:center;">
+    <p style="font-size:16px;margin-bottom:20px;">Opa, para favoritar um imóvel, é preciso se cadastrar em nosso sistema!</p>
+    <button class="btn btn-primary" onclick="closeModal('modal-fav');showPage('page-cadastro')">Cadastrar</button>
+    <button class="modal-close" onclick="closeModal('modal-fav')">✕</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: LOGIN
+══════════════════════════════════════════════ -->
+<div class="page" id="page-login">
+  <div class="auth-page">
+    <div class="auth-logo">
+      <h1><div class="logo-icon">🏠</div> Locus Aura</h1>
+    </div>
+    <p class="auth-subtitle">Bem-vindo de volta!<br><small>Entre para acessar sua conta</small></p>
+    <div class="auth-box">
+      <div class="role-selector">
+        <button class="role-btn active" id="login-role-cliente" onclick="setLoginRole('cliente')">
+          <span class="role-icon">👤</span> Sou Cliente
+        </button>
+        <button class="role-btn" id="login-role-pro" onclick="setLoginRole('corretor')">
+          <span class="role-icon">💼</span> Sou Profissional
+        </button>
+      </div>
+      <div class="auth-form">
+        <div id="login-alert"></div>
+        <div class="form-group"><label class="form-label">E-mail</label><input class="form-control" id="login-email" placeholder="seu@email.com" type="email"></div>
+        <div class="form-group"><label class="form-label">Senha</label><input class="form-control" id="login-senha" placeholder="Digite sua senha" type="password" onkeydown="if(event.key==='Enter') doLogin()"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox"> Lembrar de mim
+          </label>
+          <a class="link" onclick="showPage('page-forgot')">Esqueci minha senha</a>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="doLogin()">Entrar</button>
+        <div class="auth-footer" style="margin-top:16px;">Não tem uma conta? <a class="link" onclick="showPage('page-cadastro')">Cadastre-se!</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: CADASTRO
+══════════════════════════════════════════════ -->
+<div class="page" id="page-cadastro">
+  <div class="auth-page">
+    <div class="auth-logo">
+      <h1><div class="logo-icon">🏠</div> Locus Aura</h1>
+    </div>
+    <p class="auth-subtitle">Crie sua conta!<br><small>Comece sua jornada na plataforma imobiliária mais inteligente do mercado.</small></p>
+    <div class="auth-box">
+      <div class="role-selector">
+        <button class="role-btn active" id="cad-role-cliente" onclick="setCadRole('cliente')">
+          <span class="role-icon">👤</span> Sou Cliente
+        </button>
+        <button class="role-btn" id="cad-role-pro" onclick="setCadRole('corretor')">
+          <span class="role-icon">💼</span> Sou Profissional
+        </button>
+      </div>
+      <div class="auth-form">
+        <div id="cad-alert"></div>
+        <div class="form-group"><label class="form-label">Nome completo</label><input class="form-control" id="cad-nome" placeholder="Digite o seu nome"></div>
+        <div class="form-group"><label class="form-label">E-mail</label><input class="form-control" id="cad-email" placeholder="seu@email.com" type="email"></div>
+        <div class="form-group"><label class="form-label">Senha</label><input class="form-control" id="cad-senha" placeholder="Digite sua senha" type="password"></div>
+        <div class="form-group" id="cad-creci-group" style="display:none;">
+          <label class="form-label">CRECI</label>
+          <input class="form-control" id="cad-creci" placeholder="Número do seu CRECI">
+          <small style="color:var(--text-light);font-size:11px;">Necessário para profissionais do mercado imobiliário</small>
+        </div>
+        <div class="checkbox-row" style="margin-bottom:16px;">
+          <input type="checkbox" id="cad-terms">
+          <label for="cad-terms">Li e aceito os termos de uso e a Política de Privacidade</label>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg" onclick="doCadastro()">Criar conta</button>
+        <div class="auth-footer" style="margin-top:16px;">Já tem uma conta? <a class="link" onclick="showPage('page-login')">Faça o Login</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: VERIFY
+══════════════════════════════════════════════ -->
+<div class="page" id="page-verify">
+  <div class="auth-page">
+    <div class="auth-logo">
+      <h1><div class="logo-icon">🏠</div> Locus Aura</h1>
+    </div>
+    <p class="auth-subtitle">Quase lá! Verifique seu e-mail...<br><small>Comece sua jornada na plataforma imobiliária mais inteligente do mercado.</small></p>
+    <div class="auth-box" style="max-width:500px;">
+      <div class="auth-form" style="text-align:center;">
+        <h2 style="font-size:22px;margin-bottom:24px;color:var(--slate-dark);">Insira o código recebido</h2>
+        <div id="verify-alert"></div>
+        <input class="form-control" id="verify-code" placeholder="Digite o código de 6 dígitos" style="text-align:center;font-size:20px;letter-spacing:6px;margin-bottom:20px;" maxlength="6">
+        <button class="btn btn-primary btn-full btn-lg" onclick="doVerify()">Confirmar e Ativar Conta</button>
+        <div class="auth-footer" style="margin-top:16px;"><a class="link">Não recebeu? Reenviar código</a></div>
+        <p style="font-size:11px;color:var(--text-light);margin-top:8px;">(Use o código: <strong>123456</strong>)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: FORGOT PASSWORD
+══════════════════════════════════════════════ -->
+<div class="page" id="page-forgot">
+  <div class="auth-page">
+    <div class="auth-logo">
+      <h1><div class="logo-icon">🏠</div> Locus Aura</h1>
+    </div>
+    <p class="auth-subtitle">Recupere sua senha!<br><small>Comece sua jornada na plataforma imobiliária mais inteligente do mercado.</small></p>
+    <div class="auth-box" style="max-width:500px;">
+      <div class="auth-form" style="text-align:center;" id="forgot-step-1">
+        <h2 style="font-size:22px;margin-bottom:24px;color:var(--slate-dark);">Insira seu e-mail cadastrado</h2>
+        <input class="form-control" id="forgot-email" placeholder="seuemail@gmail.com" type="email" style="margin-bottom:20px;">
+        <button class="btn btn-primary btn-lg" onclick="forgotStep2()">Enviar código</button>
+      </div>
+      <div class="auth-form" style="text-align:center;display:none;" id="forgot-step-2">
+        <h2 style="font-size:22px;margin-bottom:24px;color:var(--slate-dark);">Insira o código enviado no e-mail</h2>
+        <input class="form-control" id="forgot-code" placeholder="" style="text-align:center;font-size:20px;letter-spacing:6px;margin-bottom:20px;" maxlength="6">
+        <button class="btn btn-primary btn-lg" onclick="forgotStep3()">Enviar</button>
+        <div class="auth-footer" style="margin-top:16px;"><a class="link">Não recebeu? Reenviar código</a></div>
+      </div>
+      <div class="auth-form" style="text-align:center;display:none;" id="forgot-step-3">
+        <h2 style="font-size:22px;margin-bottom:24px;color:var(--slate-dark);">Nova Senha</h2>
+        <input class="form-control" id="forgot-new-pass" type="password" placeholder="••••••••••••" style="margin-bottom:8px;">
+        <small style="color:var(--text-light);font-size:11px;display:block;margin-bottom:20px;">Mínimo 8 caracteres, uma letra e um número</small>
+        <h2 style="font-size:22px;margin-bottom:12px;color:var(--slate-dark);">Confirmar nova senha</h2>
+        <input class="form-control" id="forgot-confirm-pass" type="password" placeholder="••••••••••••" style="margin-bottom:8px;">
+        <small style="color:var(--text-light);font-size:11px;display:block;margin-bottom:20px;">Mínimo 8 caracteres, uma letra e um número</small>
+        <button class="btn btn-primary btn-lg" onclick="toast('Senha atualizada! Faça login.'); showPage('page-login')">Salvar e Entrar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: ÁREA DO CLIENTE — MENU
+══════════════════════════════════════════════ -->
+<div class="page" id="page-client-menu">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-client-menu')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" title="Perfil" onclick="showPage('page-client-profile')">👤</button>
+      <button class="nav-icon-btn" title="Sair" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="client-menu" style="flex-direction:column;gap:16px;">
+    <p style="font-size:22px;font-family:'Playfair Display',serif;color:var(--slate-dark);text-align:center;" id="client-welcome-msg">Olá! O que você deseja fazer?</p>
+    <div class="client-menu-grid" style="grid-template-columns:repeat(5,140px);">
+      <div class="menu-item" onclick="showPage('page-home');loadImoveis()">
+        <div class="menu-circle">🏠</div>
+        <span class="menu-item-label">Explorar Imóveis</span>
+      </div>
+      <div class="menu-item" onclick="showPage('page-client-ia')">
+        <div class="menu-circle">🔍</div>
+        <span class="menu-item-label">Busca por IA</span>
+      </div>
+      <div class="menu-item" onclick="loadFavoritos()">
+        <div class="menu-circle">❤️</div>
+        <span class="menu-item-label">Favoritos</span>
+      </div>
+      <div class="menu-item" onclick="showPage('page-client-anuncio')">
+        <div class="menu-circle">📢</div>
+        <span class="menu-item-label">Quero anunciar!</span>
+      </div>
+      <div class="menu-item" onclick="loadEspecialistas()">
+        <div class="menu-circle">📞</div>
+        <span class="menu-item-label">Falar com corretor</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: ÁREA DO CLIENTE — BUSCA IA
+══════════════════════════════════════════════ -->
+<div class="page" id="page-client-ia">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-client-menu')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="showPage('page-client-profile')">👤</button>
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div style="min-height:calc(100vh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;">
+    <h1 style="font-size:34px;color:var(--slate-dark);margin-bottom:28px;text-align:center;">Encontre o seu imóvel ideal com IA</h1>
+    <div class="hero-search" style="max-width:500px;width:100%;margin-bottom:20px;">
+      <input type="text" id="client-ia-input" placeholder="Descreva o imóvel que você busca..." onkeydown="if(event.key==='Enter') doClientIASearch()">
+      <button onclick="doClientIASearch()">Buscar com IA</button>
+    </div>
+    <a class="link" onclick="showPage('page-client-menu')">Voltar ao menu</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: ÁREA DO CLIENTE — RESULTADO IA
+══════════════════════════════════════════════ -->
+<div class="page" id="page-client-ia-result">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-client-menu')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="showPage('page-client-profile')">👤</button>
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="ai-result-page" style="padding-bottom:100px;">
+    <p class="ai-result-msg" id="client-ia-msg">Aqui estão os imóveis que encontrei para você!</p>
+    <div class="grid-3" id="client-ia-grid" style="max-width:900px;margin:0 auto;text-align:left;"></div>
+  </div>
+  <div class="ai-result-footer">
+    <button class="btn btn-outline" onclick="showPage('page-client-ia')">← Realizar nova pesquisa</button>
+    <button class="btn btn-primary" onclick="document.getElementById('client-specialist-popup').classList.remove('hidden')">Fale com um especialista!</button>
+  </div>
+  <div class="specialist-popup hidden" id="client-specialist-popup">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3>Preencha e entraremos em contato!</h3>
+      <button style="background:none;border:none;cursor:pointer;font-size:18px;" onclick="document.getElementById('client-specialist-popup').classList.add('hidden')">✕</button>
+    </div>
+    <div class="form-group"><label class="form-label">Nome</label><input class="form-control" id="csp-nome" placeholder="Insira seu nome"></div>
+    <div class="form-group"><label class="form-label">Telefone</label><input class="form-control" id="csp-tel" placeholder="(00)0000-0000"></div>
+    <div class="form-group"><label class="form-label">E-mail</label><input class="form-control" id="csp-email" placeholder="email@gmail.com"></div>
+    <div class="form-group"><label class="form-label">Mensagem</label><textarea class="form-control" id="csp-msg" rows="3"></textarea></div>
+    <button class="btn btn-primary btn-full" onclick="sendSpecialistLead()">Enviar</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: FAVORITOS
+══════════════════════════════════════════════ -->
+<div class="page" id="page-client-favoritos">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-client-menu')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="showPage('page-client-profile')">👤</button>
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div style="padding:32px 40px;">
+    <div class="page-header">
+      <h1 onclick="showPage('page-client-menu')">‹ Meus favoritos</h1>
+    </div>
+    <div id="favoritos-grid" class="grid-3"><div class="loading-spinner">Carregando...</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: ANUNCIAR (CLIENTE)
+══════════════════════════════════════════════ -->
+<div class="page" id="page-client-anuncio">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-client-menu')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="showPage('page-client-profile')">👤</button>
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="anuncio-layout">
+    <div>
+      <h1 style="font-size:24px;color:var(--slate-dark);margin-bottom:24px;">Especificações do Imóvel</h1>
+      <div id="anuncio-alert"></div>
+      <div class="filter-row-2">
+        <div class="form-group"><label class="form-label">Finalidade</label>
+          <select class="form-control" id="an-finalidade"><option>Venda</option><option>Aluguel</option><option>Temporada</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Tipo de Imóvel</label>
+          <select class="form-control" id="an-tipo"><option>Casa</option><option>Apartamento</option><option>Loft</option><option>Terreno</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Endereço / Região</label><input class="form-control" id="an-localizacao" placeholder="Bairro, cidade ou CEP"></div>
+      <p style="font-weight:500;font-size:13px;margin-bottom:12px;color:var(--text-muted);">Estrutura e Comodidades</p>
+      <div class="filter-row">
+        <div class="form-group"><label class="form-label">Quartos</label><input class="form-control" id="an-quartos" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Suítes</label><input class="form-control" id="an-suites" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Áreas de lazer</label><input class="form-control" id="an-lazer" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="filter-row">
+        <div class="form-group"><label class="form-label">Salas</label><input class="form-control" id="an-salas" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Cozinhas</label><input class="form-control" id="an-cozinhas" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Vagas</label><input class="form-control" id="an-vagas" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="filter-row">
+        <div class="form-group"><label class="form-label">Varandas</label><input class="form-control" id="an-varandas" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Andares</label><input class="form-control" id="an-andares" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Banheiros</label><input class="form-control" id="an-banheiros" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="filter-row">
+        <div class="form-group"><label class="form-label">Tamanho (m²)</label><input class="form-control" id="an-tamanho" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Aceita pets?</label>
+          <select class="form-control" id="an-pets"><option value="true">Sim</option><option value="false">Não</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">Valor (R$)</label><input class="form-control" id="an-preco" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="filter-row-2">
+        <div class="form-group"><label class="form-label">Condomínio (R$)</label><input class="form-control" id="an-cond" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Título do anúncio</label><input class="form-control" id="an-titulo" placeholder="Ex: Apto de Luxo no Centro"></div>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-size:18px;color:var(--slate-dark);margin-bottom:16px;">Áreas para anexar fotos do imóvel</h2>
+      <div class="upload-area">
+        <span class="upload-icon">🖼️</span>
+        <span>Arraste ou faça o upload de imagens</span>
+        <small style="color:var(--text-light);">JPG, PNG até 5MB</small>
+      </div>
+      <div class="thumb-row" style="margin-bottom:16px;">
+        <div class="thumb-placeholder">🖼️<span class="thumb-x">✕</span></div>
+        <div class="thumb-placeholder">🖼️<span class="thumb-x">✕</span></div>
+        <div class="thumb-placeholder">🖼️<span class="thumb-x">✕</span></div>
+        <div class="thumb-placeholder">🖼️<span class="thumb-x">✕</span></div>
+        <div class="thumb-placeholder" style="background:var(--slate);color:white;font-size:22px;cursor:pointer;">+</div>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Contato: O sistema enviará seus dados de contato ao corretor responsável na seção "Anúncios de Clientes".</p>
+      <div class="form-group"><label class="form-label">Descrição do imóvel</label><textarea class="form-control" id="an-desc" rows="4"></textarea></div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="submitAnuncio()">ENVIAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: CONFIRMAÇÃO ANUNCIO -->
+<div class="page" id="page-anuncio-ok">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-client-menu')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="showPage('page-client-profile')">👤</button>
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div style="min-height:calc(100vh - 64px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;">
+    <div style="font-size:56px;margin-bottom:20px;">✅</div>
+    <h2 style="font-size:26px;color:var(--slate-dark);margin-bottom:8px;">Enviado com sucesso!</h2>
+    <p style="color:var(--text-muted);margin-bottom:28px;">Aguarde o contato em breve por um de nossos corretores</p>
+    <a class="link" onclick="showPage('page-client-menu')">Voltar para o menu</a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PAGE: ESPECIALISTAS (CLIENTE)
+══════════════════════════════════════════════ -->
+<div class="page" id="page-client-especialistas">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-client-menu')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="showPage('page-client-profile')">👤</button>
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div style="padding:32px 40px;">
+    <div class="page-header">
+      <h1 onclick="showPage('page-client-menu')">‹ Nossos Especialistas</h1>
+    </div>
+    <div id="especialistas-grid" class="grid-3"><div class="loading-spinner">Carregando especialistas...</div></div>
+  </div>
+</div>
+
+<!-- PAGE: PERFIL DO CLIENTE -->
+<div class="page" id="page-client-profile">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-client-menu')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="profile-page">
+    <div class="page-header"><h1 onclick="showPage('page-client-menu')">‹ Configurações do Perfil</h1></div>
+    <input type="file" id="avatar-upload-client" accept="image/*" style="display:none" onchange="previewAvatar(this,'avatar-img-client')">
+    <div class="profile-avatar-wrapper">
+      <div class="profile-avatar" onclick="document.getElementById('avatar-upload-client').click()">
+        <img id="avatar-img-client" src="" style="display:none">
+        <span id="avatar-icon-client">👤</span>
+        <span class="profile-avatar-label">Alterar foto</span>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <div id="profile-alert"></div>
+      <div class="form-group"><label class="form-label">Nome completo</label><input class="form-control" id="prof-nome" placeholder="Digite o seu nome"></div>
+      <div class="form-group"><label class="form-label">E-mail</label><input class="form-control" id="prof-email" placeholder="seu@email.com" type="email"></div>
+      <div class="form-group"><label class="form-label">Alterar senha</label><input class="form-control" id="prof-senha" placeholder="Digite sua senha" type="password"></div>
+      <div class="checkbox-row" style="margin-bottom:20px;"><input type="checkbox" id="prof-terms"><label for="prof-terms">Li e aceito os termos de uso e a Política de Privacidade</label></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button class="btn btn-danger btn-sm" onclick="deleteAccount()">Eliminar conta</button>
+        <button class="btn btn-primary" onclick="saveProfile()">Salvar</button>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     ÁREA DO PROFISSIONAL
+══════════════════════════════════════════════ -->
+
+<!-- PAGE: PRO DASHBOARD -->
+<div class="page" id="page-pro-dashboard">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-pro-dashboard')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="showPage('page-pro-profile')">👤</button>
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="pro-content">
+    <div class="kpi-grid" id="pro-kpis" style="grid-template-columns:repeat(5,1fr);">
+      <div class="kpi-card" onclick="loadProLeads()" title="Todos os leads"><div class="kpi-value" id="kpi-leads">—</div><div class="kpi-label">Total de Leads</div></div>
+      <div class="kpi-card" onclick="loadProLeads()" title="Leads novos"><div class="kpi-value" id="kpi-novos">—</div><div class="kpi-label">Novos Leads</div></div>
+      <div class="kpi-card" onclick="loadProImoveis()" title="Meus imóveis"><div class="kpi-value" id="kpi-imoveis">—</div><div class="kpi-label">Imóveis Ativos</div></div>
+      <div class="kpi-card" onclick="showPage('page-pro-kanban-conversoes')" title="Gatilhos ativados de Conversão→Funil"><div class="kpi-value" id="kpi-conversoes">0</div><div class="kpi-label">Conversões Realizadas</div></div>
+      <div class="kpi-card" onclick="showPage('page-pro-kanban-funil')" title="Total de cards no Funil de Vendas"><div class="kpi-value" id="kpi-funil-total">0</div><div class="kpi-label">Cards no Funil</div></div>
+    </div>
+    <div class="dashboard-bottom">
+      <div class="dashboard-panel">
+        <h3>🔽 Funil de Vendas</h3>
+        <div class="funnel-item"><span>Captação (Leads qualificados este mês)</span><span id="fu-capt">0</span></div>
+        <div style="padding:4px 0 8px;"><div class="funnel-bar" style="width:80%;background:var(--slate);"></div></div>
+        <div class="funnel-item"><span>Acordo (Propostas enviadas)</span><span id="fu-acord">0</span></div>
+        <div style="padding:4px 0 8px;"><div class="funnel-bar" style="width:55%;"></div></div>
+        <div class="funnel-item"><span>Visitas (Agendadas/realizadas)</span><span id="fu-visita">0</span></div>
+        <div style="padding:4px 0 8px;"><div class="funnel-bar" style="width:35%;"></div></div>
+        <div class="funnel-item"><span>Fechamento (Vendas concretizadas)</span><span>0</span></div>
+        <div style="padding:4px 0 8px;"><div class="funnel-bar" style="width:15%;"></div></div>
+      </div>
+      <div class="dashboard-panel">
+        <h3>💰 Simulador de Comissões</h3>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Valor da venda (R$)</label>
+          <input class="form-control" id="dash-sim-valor" type="number" placeholder="Ex: 500000" oninput="calcDashSim()">
+        </div>
+        <div class="comissao-row"><span>Comissão total (5%)</span><strong id="ds-total">R$ 0,00</strong></div>
+        <div class="comissao-row"><span>Imobiliária (40%)</span><strong id="ds-imob">R$ 0,00</strong></div>
+        <div class="comissao-row"><span>Corretor captação (30%)</span><strong id="ds-capt">R$ 0,00</strong></div>
+        <div class="comissao-row"><span>Corretor venda (30%)</span><strong id="ds-venda">R$ 0,00</strong></div>
+        <p style="font-size:11px;color:var(--text-light);margin-top:12px;">* Divisão padrão: 40% Imobiliária, 30% Captação, 30% Venda</p>
+        <button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="showPage('page-pro-simulador')">Ver simulador completo →</button>
+      </div>
+    </div>
+
+    <!-- Nav rápida pro -->
+    <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+      <button class="btn btn-outline" onclick="loadProLeads()">📋 Gestão de Leads</button>
+      <button class="btn btn-outline" onclick="showPage('page-pro-kanban-conversoes')">🔄 Fluxo de Conversões</button>
+      <button class="btn btn-outline" onclick="showPage('page-pro-kanban-funil')">📊 Funil de Vendas</button>
+      <button class="btn btn-outline" onclick="loadProImoveis()">🏠 Meus Imóveis</button>
+      <button class="btn btn-outline" onclick="loadProClientListings()">📦 Anúncios de Clientes</button>
+      <button class="btn btn-outline" onclick="showPage('page-pro-simulador')">💰 Simulador</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: GESTÃO DE LEADS -->
+<div class="page" id="page-pro-leads">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-pro-dashboard')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="showPage('page-pro-profile')">👤</button>
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="pro-content">
+    <div class="pro-page-title">
+      <h1 onclick="showPage('page-pro-dashboard')">‹ Gestão de Leads</h1>
+      <button class="btn btn-primary" onclick="showPage('page-pro-novo-lead')">+ Novo Lead</button>
+    </div>
+    <div class="search-bar">
+      <input class="form-control" id="lead-busca" placeholder="Buscar lead..." style="max-width:400px;" oninput="filterLeads()">
+      <button class="btn btn-outline">Filtrar</button>
+    </div>
+    <div class="leads-list" id="leads-list"><div class="loading-spinner">Carregando leads...</div></div>
+  </div>
+</div>
+
+<!-- PAGE: NOVO LEAD -->
+<div class="page" id="page-pro-novo-lead">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-pro-leads')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="showPage('page-pro-profile')">👤</button>
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="pro-content" style="max-width:500px;">
+    <div class="page-header"><h1 onclick="showPage('page-pro-leads')">‹ Cadastro de novo lead</h1></div>
+    <div id="novo-lead-alert"></div>
+    <div class="form-group"><label class="form-label">Nome</label><input class="form-control" id="nl-nome" placeholder="Nome do lead"></div>
+    <div class="form-group"><label class="form-label">E-mail</label><input class="form-control" id="nl-email" placeholder="email@gmail.com" type="email"></div>
+    <div class="form-group"><label class="form-label">Telefone</label><input class="form-control" id="nl-tel" placeholder="(00) 0000-0000"></div>
+    <div class="form-group"><label class="form-label">Interesse</label><input class="form-control" id="nl-interesse" placeholder="Ex: Apartamento 2 quartos"></div>
+    <button class="btn btn-primary" onclick="submitNovoLead()">Cadastrar</button>
+  </div>
+</div>
+
+<!-- PAGE: MEUS IMÓVEIS (PRO) -->
+<div class="page" id="page-pro-imoveis">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-pro-dashboard')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="showPage('page-pro-profile')">👤</button>
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="pro-content">
+    <div class="pro-page-title">
+      <h1 onclick="showPage('page-pro-dashboard')">‹ Meu imóveis</h1>
+      <button class="btn btn-primary" onclick="showPage('page-pro-novo-imovel')">Adicionar Imóvel</button>
+    </div>
+    <div class="grid-4" id="pro-imoveis-grid"><div class="loading-spinner">Carregando...</div></div>
+  </div>
+</div>
+
+<!-- PAGE: NOVO IMÓVEL (CORRETOR) -->
+<div class="page" id="page-pro-novo-imovel">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-pro-imoveis')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="anuncio-layout">
+    <div>
+      <h1 style="font-size:24px;color:var(--slate-dark);margin-bottom:24px;">Especificações do Imóvel</h1>
+      <div id="novo-imovel-alert"></div>
+      <!-- Mesmos campos do anuncio do cliente -->
+      <div class="filter-row-2">
+        <div class="form-group"><label class="form-label">Finalidade</label><select class="form-control" id="ni-finalidade"><option>Venda</option><option>Aluguel</option><option>Temporada</option></select></div>
+        <div class="form-group"><label class="form-label">Tipo</label><select class="form-control" id="ni-tipo"><option>Casa</option><option>Apartamento</option><option>Loft</option><option>Terreno</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Título</label><input class="form-control" id="ni-titulo" placeholder="Título do imóvel"></div>
+      <div class="form-group"><label class="form-label">Localização</label><input class="form-control" id="ni-loc" placeholder="Bairro, cidade ou CEP"></div>
+      <div class="filter-row">
+        <div class="form-group"><label class="form-label">Quartos</label><input class="form-control" id="ni-quartos" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Suítes</label><input class="form-control" id="ni-suites" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Banheiros</label><input class="form-control" id="ni-banheiros" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="filter-row">
+        <div class="form-group"><label class="form-label">Vagas</label><input class="form-control" id="ni-vagas" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Salas</label><input class="form-control" id="ni-salas" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Cozinhas</label><input class="form-control" id="ni-cozinhas" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="filter-row">
+        <div class="form-group"><label class="form-label">Varandas</label><input class="form-control" id="ni-varandas" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Andares</label><input class="form-control" id="ni-andares" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Tamanho (m²)</label><input class="form-control" id="ni-tamanho" type="number" min="0" placeholder="0"></div>
+      </div>
+      <div class="filter-row">
+        <div class="form-group"><label class="form-label">Preço (R$)</label><input class="form-control" id="ni-preco" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Condomínio (R$)</label><input class="form-control" id="ni-cond" type="number" min="0" placeholder="0"></div>
+        <div class="form-group"><label class="form-label">Aceita pets?</label><select class="form-control" id="ni-pets"><option value="true">Sim</option><option value="false">Não</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Descrição</label><textarea class="form-control" id="ni-desc" rows="3"></textarea></div>
+    </div>
+    <div>
+      <h2 style="font-size:18px;color:var(--slate-dark);margin-bottom:16px;">Fotos do Imóvel</h2>
+      <input type="file" id="upload-input-imovel" accept="image/*" multiple style="display:none" onchange="handleFileSelect(this,'thumbs-imovel')">
+      <div class="upload-area" id="dropzone-imovel"
+        ondragover="handleDragOver(event,'dropzone-imovel')"
+        ondragleave="handleDragLeave(event,'dropzone-imovel')"
+        ondrop="handleDrop(event,'dropzone-imovel','thumbs-imovel')"
+        onclick="document.getElementById('upload-input-imovel').click()">
+        <span class="upload-icon">🖼️</span>
+        <span>Arraste ou clique para upload</span>
+        <small style="color:var(--text-light);">JPG, PNG até 5MB</small>
+      </div>
+      <div class="thumb-row" id="thumbs-imovel" style="margin-bottom:16px;min-height:60px;flex-wrap:wrap;"></div>
+      <button class="btn btn-primary btn-full btn-lg" onclick="toast('Imóvel publicado com sucesso!'); showPage('page-pro-imoveis')">Publicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: ANÚNCIOS DE CLIENTES (PRO) -->
+<div class="page" id="page-pro-client-listings">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-pro-dashboard')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="pro-content">
+    <div class="page-header"><h1 onclick="showPage('page-pro-dashboard')">‹ Imóveis cadastrados por Clientes</h1></div>
+    <div class="grid-4" id="client-listings-grid"><div class="loading-spinner">Carregando...</div></div>
+  </div>
+</div>
+
+<!-- PAGE: KANBAN CONVERSÕES -->
+<div class="page" id="page-pro-kanban-conversoes">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-pro-dashboard')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="pro-content">
+    <div class="page-header"><h1 onclick="showPage('page-pro-dashboard')">‹ Fluxo de conversões (Kanban)</h1></div>
+    <div class="kanban-board" id="kanban-conversoes">
+      <!-- Built by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: KANBAN FUNIL -->
+<div class="page" id="page-pro-kanban-funil">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-pro-dashboard')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="pro-content">
+    <div class="page-header"><h1 onclick="showPage('page-pro-dashboard')">‹ Funil de vendas (Kanban)</h1></div>
+    <div class="kanban-board" id="kanban-funil">
+      <!-- Built by JS -->
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NOVO CARD KANBAN -->
+<div class="modal-overlay hidden" id="modal-kanban-card">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-kanban-card')">✕</button>
+    <h2 style="font-size:20px;margin-bottom:20px;color:var(--slate-dark);" id="modal-kanban-title">Novo Card</h2>
+    <div id="modal-kanban-body"></div>
+  </div>
+</div>
+
+<!-- PAGE: SIMULADOR -->
+<div class="page" id="page-pro-simulador">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-pro-dashboard')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="simulador-wrapper">
+    <div class="simulador-box">
+      <div class="page-header"><h1 onclick="showPage('page-pro-dashboard')">‹ Simulador de Comissões</h1></div>
+      <div class="form-group">
+        <label class="form-label">Valor da venda do Imóvel</label>
+        <input class="form-control" id="sim-valor" type="number" placeholder="" oninput="calcSim()">
+        <small style="color:var(--text-light);font-size:11px;">Insira o valor bruto da negociação para ver a divisão automática</small>
+      </div>
+      <div class="sim-result-card">
+        <div class="sim-result-label">💲 Comissão total (R$)</div>
+        <div class="sim-result-value" id="sim-total">R$ 0,00</div>
+      </div>
+      <div class="sim-result-card">
+        <div class="sim-result-label">🏠 Imobiliária</div>
+        <div class="sim-result-value" id="sim-imob">R$ 0,00</div>
+      </div>
+      <div class="sim-small-grid">
+        <div class="sim-small-card">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">Seu ganho (Captação 30%)</div>
+          <div style="font-size:18px;font-weight:700;color:var(--slate);" id="sim-capt">R$ 0,00</div>
+        </div>
+        <div class="sim-small-card">
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">Seu ganho (Venda 30%)</div>
+          <div style="font-size:18px;font-weight:700;color:var(--slate);" id="sim-venda">R$ 0,00</div>
+        </div>
+      </div>
+      <p class="sim-note">Regra de Negócio: Esta divisão segue o padrão 40/30/30. Caso o corretor seja responsável por ambos os processos, o recebimento total acumulado é o dobro.</p>
+      <div style="text-align:center;margin-top:24px;">
+        <a class="link" onclick="showPage('page-pro-dashboard')">Voltar para a área de trabalho</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE: PERFIL DO PROFISSIONAL -->
+<div class="page" id="page-pro-profile">
+  <nav class="navbar">
+    <a class="navbar-brand" onclick="showPage('page-pro-dashboard')">
+      <div class="logo-icon" style="width:38px;height:38px;background:var(--slate);border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+          <defs><linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00FF9D"/><stop offset="100%" stop-color="#006FFF"/></linearGradient></defs>
+          <polygon points="50,5 93,27.5 93,72.5 50,95 7,72.5 7,27.5" fill="url(#lg1)" opacity="0.9"/>
+          <rect x="34" y="42" width="32" height="26" rx="2" fill="#050F1F" opacity="0.7"/>
+          <polygon points="50,28 68,42 32,42" fill="white" opacity="0.95"/>
+          <rect x="43" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="50" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="43" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+          <rect x="52" y="59" width="7" height="7" rx="1" fill="#00FF9D"/>
+        </svg>
+      </div>
+      <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px;color:var(--slate);">Locus <em style="font-style:italic;color:var(--emerald);">Aura</em></span>
+    </a>
+    <div class="navbar-actions">
+      <button class="nav-icon-btn" onclick="doLogout()">🚪</button>
+    </div>
+  </nav>
+  <div class="profile-page">
+    <div class="page-header"><h1 onclick="showPage('page-pro-dashboard')">‹ Configurações do Perfil</h1></div>
+    <input type="file" id="avatar-upload-pro" accept="image/*" style="display:none" onchange="previewAvatar(this,'avatar-img-pro')">
+    <div class="profile-avatar-wrapper">
+      <div class="profile-avatar" onclick="document.getElementById('avatar-upload-pro').click()"
+        ondragover="handleDragOver(event,'avatar-drop-pro')" ondrop="handleAvatarDrop(event,'avatar-img-pro')">
+        <img id="avatar-img-pro" src="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%;position:absolute;inset:0;">
+        <span id="avatar-icon-pro">💼</span>
+        <span class="profile-avatar-label">Alterar foto</span>
+      </div>
+    </div>
+    <div class="card"><div class="card-body">
+      <div id="pro-profile-alert"></div>
+      <div class="form-group"><label class="form-label">Nome completo</label><input class="form-control" id="pro-prof-nome" placeholder="Digite o seu nome"></div>
+      <div class="form-group"><label class="form-label">E-mail</label><input class="form-control" id="pro-prof-email" placeholder="seu@email.com" type="email"></div>
+      <div class="form-group"><label class="form-label">Telefone</label><input class="form-control" id="pro-prof-tel" placeholder="(11) 99999-9999" type="tel"></div>
+      <div class="form-group"><label class="form-label">Alterar senha</label><input class="form-control" id="pro-prof-senha" placeholder="Crie sua nova senha" type="password"></div>
+      <div class="form-group"><label class="form-label">CRECI</label><input class="form-control" id="pro-prof-creci" placeholder="Número do seu CRECI">
+        <small style="color:var(--text-light);font-size:11px;">Necessário para profissionais do mercado imobiliário</small>
+      </div>
+      <div class="checkbox-row" style="margin-bottom:20px;"><input type="checkbox" id="pro-prof-terms"><label for="pro-prof-terms">Li e aceito os termos de uso e a Política de Privacidade</label></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <button class="btn btn-danger btn-sm" onclick="deleteAccount()">Eliminar conta</button>
+        <button class="btn btn-primary" onclick="saveProfile()">Salvar alterações</button>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT — LOGIC
+══════════════════════════════════════════════ -->
+<script>
+// ─── IMOVEIS ─────────────────────────────────
+let pendingEmail = '';
+let loginRole = 'cliente';
+let cadRole = 'cliente';
+let leadsData = [];
+let kanbanData = { conversoes: {}, funil: {} };
+let conversoesTriggerCount = 0; // KPI: quantas vezes promoveu para funil
+
+function getKanbanKey() {
+  return currentUser ? 'kanban_' + currentUser.id : 'kanban_guest';
+}
+function saveKanbanToStorage() {
+  try {
+    localStorage.setItem(getKanbanKey(), JSON.stringify({ data: kanbanData, triggers: conversoesTriggerCount }));
+  } catch(e) {}
+}
+function loadKanbanFromStorage() {
+  try {
+    const raw = localStorage.getItem(getKanbanKey());
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      kanbanData = parsed.data || { conversoes: {}, funil: {} };
+      conversoesTriggerCount = parsed.triggers || 0;
+    }
+  } catch(e) {
+    kanbanData = { conversoes: {}, funil: {} };
+    conversoesTriggerCount = 0;
+  }
+}
+function updateKpiConversoes() {
+  const el = document.getElementById('kpi-conversoes');
+  if (el) el.textContent = conversoesTriggerCount;
+  const totalFunil = Object.values(kanbanData.funil || {}).reduce((s,arr) => s + (arr?.length||0), 0);
+  const el2 = document.getElementById('kpi-funil-total');
+  if (el2) el2.textContent = totalFunil;
+}
+
+async function loadImoveis() {
+  const {ok, data} = await api('/imoveis');
+  if (ok) {
+    allImoveis = data;
+    filteredImoveis = data;
+    currentCarouselPage = 0;
+    renderCarousel();
+  } else {
+    document.getElementById('home-imoveis').innerHTML = '<div class="loading-spinner">⚠️ Não foi possível carregar os imóveis. Verifique se a API está rodando.</div>';
+  }
+}
+
+function renderCarousel() {
+  const start = currentCarouselPage * ITEMS_PER_PAGE;
+  const items = filteredImoveis.slice(start, start + ITEMS_PER_PAGE);
+  const grid = document.getElementById('home-imoveis');
+  if (items.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><div class="empty-icon">🏠</div><p>Nenhum imóvel encontrado.</p></div>';
+    return;
+  }
+  grid.innerHTML = items.map(im => propertyCardHTML(im, 'page-home')).join('');
+}
+
+function carousel(dir) {
+  const maxPage = Math.ceil(filteredImoveis.length / ITEMS_PER_PAGE) - 1;
+  currentCarouselPage = Math.max(0, Math.min(maxPage, currentCarouselPage + dir));
+  renderCarousel();
+}
+
+function propertyCardHTML(im, fromPage='page-home') {
+  const foto = (im.fotos && im.fotos.length > 0) ? im.fotos[0] : 'https://via.placeholder.com/400x200?text=Sem+foto';
+  const preco = fmtBRL(im.preco || 0);
+  const pet = im.aceita_pets ? '🐾 Pet' : '';
+  return `
+    <div class="property-card" onclick="openImovel('${im._id}', '${fromPage}')">
+      <img src="${foto}" alt="${im.titulo || ''}" onerror="this.src='https://via.placeholder.com/400x200?text=Sem+foto'">
+      <div class="property-card-body">
+        <div class="property-card-title">${im.titulo || 'Imóvel'}</div>
+        <div class="property-card-location">📍 ${im.localizacao || ''}</div>
+        <div class="property-card-price">${preco}</div>
+        <div class="property-card-badges">
+          ${im.quartos ? `<span class="badge">🛏️ ${im.quartos} Qtos</span>` : ''}
+          ${im.banheiros ? `<span class="badge">🚿 ${im.banheiros} Ban</span>` : ''}
+          ${im.vagas ? `<span class="badge">🚗 ${im.vagas} Vagas</span>` : ''}
+          ${pet ? `<span class="badge">${pet}</span>` : ''}
+        </div>
+      </div>
+    </div>`;
+}
+
+let previousPage = 'page-home';
+function openImovel(id, from) {
+  previousPage = from || 'page-home';
+  const im = allImoveis.find(i => i._id === id);
+  if (!im) return;
+  currentImovel = im;
+  renderImovelDetail(im);
+
+  // Update nav button
+  const navBtn = document.getElementById('imovel-nav-btn');
+  if (currentUser) {
+    navBtn.textContent = 'Menu';
+    navBtn.onclick = () => showPage(currentUser.role === 'corretor' ? 'page-pro-dashboard' : 'page-client-menu');
+  } else {
+    navBtn.textContent = 'Login';
+    navBtn.onclick = () => showPage('page-login');
+  }
+  showPage('page-imovel');
+}
+
+function goBack() {
+  showPage(previousPage);
+}
+
+function renderImovelDetail(im) {
+  const fotos = (im.fotos && im.fotos.length > 0) ? im.fotos : ['https://via.placeholder.com/800x400?text=Sem+foto'];
+  const isFav = false; // would check against API
+  const left = document.getElementById('imovel-detail-left');
+  left.innerHTML = `
+    <img class="detail-gallery-main" id="main-photo" src="${fotos[0]}" alt="${im.titulo}" onerror="this.src='https://via.placeholder.com/800x400?text=Sem+foto'">
+    <div class="detail-gallery-thumbs" id="thumbs-row">
+      ${fotos.slice(0,5).map((f,i) => `<img src="${f}" class="${i===0?'active':''}" onclick="setMainPhoto('${f}',this)" onerror="this.src='https://via.placeholder.com/70x55?text=+'>">`).join('')}
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <h1 style="font-family:'Playfair Display',serif;font-size:22px;color:var(--slate-dark);">${im.titulo || 'Imóvel'}</h1>
+        <p style="color:var(--text-muted);font-size:14px;margin-top:4px;">📍 ${im.localizacao || ''}</p>
+        <p style="font-size:20px;font-weight:700;color:var(--slate);margin-top:8px;">${fmtBRL(im.preco || 0)}</p>
+      </div>
+      <button class="fav-btn" id="fav-btn" onclick="toggleFav('${im._id}')">⭐ Favoritar</button>
+    </div>
+    <p style="color:var(--text-muted);font-size:14px;margin:12px 0;">${im.descricao || ''}</p>
+    <h3 style="font-family:'Playfair Display',serif;font-size:16px;color:var(--slate-dark);margin-bottom:12px;">Especificações técnicas</h3>
+    <div class="detail-specs">
+      ${im.quartos ? `<div class="spec-item"><span>🛏️</span><span>${im.quartos} Quartos</span></div>` : ''}
+      ${im.banheiros ? `<div class="spec-item"><span>🚿</span><span>${im.banheiros} Banheiros</span></div>` : ''}
+      ${im.vagas ? `<div class="spec-item"><span>🚗</span><span>${im.vagas} Vagas</span></div>` : ''}
+      ${im.salas ? `<div class="spec-item"><span>🛋️</span><span>${im.salas} Salas</span></div>` : ''}
+      ${im.varandas ? `<div class="spec-item"><span>🌿</span><span>${im.varandas} Varandas</span></div>` : ''}
+      ${im.tamanho_m2 ? `<div class="spec-item"><span>📐</span><span>${im.tamanho_m2} m²</span></div>` : ''}
+      ${im.aceita_pets ? `<div class="spec-item"><span>🐾</span><span>Aceita Pets</span></div>` : ''}
+      ${im.area_lazer ? `<div class="spec-item"><span>🏊</span><span>Área de Lazer</span></div>` : ''}
+    </div>
+  `;
+  // Pre-fill interest form if logged in
+  if (currentUser) {
+    const n = document.getElementById('int-nome'); if (n) n.value = currentUser.name || '';
+  }
+}
+
+function setMainPhoto(src, el) {
+  document.getElementById('main-photo').src = src;
+  document.querySelectorAll('.detail-gallery-thumbs img').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+async function toggleFav(id) {
+  if (!currentUser) { document.getElementById('modal-fav').classList.remove('hidden'); return; }
+  const {ok, data} = await api('/favoritos/toggle', {
+    method:'POST',
+    body: JSON.stringify({user_id: currentUser.id, imovel_id: id})
+  });
+  if (ok) {
+    const btn = document.getElementById('fav-btn');
+    if (data.status === 'adicionado') { btn.textContent = '❤️ Favoritado'; btn.classList.add('active'); toast('Adicionado aos favoritos!'); }
+    else { btn.textContent = '⭐ Favoritar'; btn.classList.remove('active'); toast('Removido dos favoritos.'); }
+  }
+}
+
+async function sendInteresse() {
+  const lgpd = document.getElementById('int-lgpd').checked;
+  if (!lgpd) { showAlert('imovel-alert', 'Aceite os termos de uso para continuar.', false); return; }
+  const payload = {
+    nome: document.getElementById('int-nome').value,
+    email: document.getElementById('int-email').value,
+    telefone: document.getElementById('int-tel').value,
+    mensagem: document.getElementById('int-msg').value,
+    imovel_id: currentImovel?._id,
+    corretor_id: currentImovel?.corretor_id || 'geral',
+    status: 'Novo', origem: 'Site'
+  };
+  if (!payload.nome || !payload.email) { showAlert('imovel-alert', 'Preencha nome e e-mail.', false); return; }
+  const {ok} = await api('/leads/enviar', {method:'POST', body: JSON.stringify(payload)});
+  if (ok) { showAlert('imovel-alert', '✅ Mensagem enviada! O corretor entrará em contato.', true); }
+  else { showAlert('imovel-alert', '⚠️ Erro ao enviar. Tente novamente.', false); }
+}
+
+// ─── FILTERS ────────────────────────────────
+function closeFilter() { document.getElementById('filter-overlay').classList.add('hidden'); }
+
+// Map from tag label to filter field id and clear value
+const filterTagMap = {
+  'finalidade': {id:'f-finalidade', label: v => v},
+  'tipo': {id:'f-tipo', label: v => v},
+  'quartos': {id:'f-quartos', label: v => `${v}+ quartos`},
+  'pets': {id:'f-pets', label: v => v==='true' ? 'Aceita pets' : 'Sem pets'},
+  'preco-min': {id:'f-preco-min', label: v => `Mín: R$${Number(v).toLocaleString('pt-BR')}`},
+  'preco-max': {id:'f-preco-max', label: v => `Máx: R$${Number(v).toLocaleString('pt-BR')}`},
+};
+
+function removeFilterTag(fieldId) {
+  const el = document.getElementById(fieldId);
+  if (el) { el.value = ''; }
+  applyFilters();
+}
+
+function applyFilters() {
+  const val = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+  const num = id => parseInt(val(id)) || 0;
+  const flt = id => parseFloat(val(id)) || 0;
+
+  const finalidade = val('f-finalidade');
+  const tipo       = val('f-tipo');
+  const loc        = val('f-localizacao').toLowerCase().trim();
+  const quartos    = num('f-quartos');
+  const suites     = num('f-suites');
+  const banheiros  = num('f-banheiros');
+  const salas      = num('f-salas');
+  const cozinhas   = num('f-cozinhas');
+  const vagas      = num('f-vagas');
+  const varandas   = num('f-varandas');
+  const andares    = num('f-andares');
+  const tamanho    = num('f-tamanho');
+  const pets       = val('f-pets');
+  const precoMin   = flt('f-preco-min');
+  const precoMax   = flt('f-preco-max') || Infinity;
+
+  filteredImoveis = allImoveis.filter(im => {
+    if (finalidade && im.finalidade !== finalidade) return false;
+    if (tipo      && im.tipo_imovel !== tipo)        return false;
+    if (loc       && !(im.localizacao||'').toLowerCase().includes(loc)) return false;
+    if (quartos   && (im.quartos  ||0) < quartos)   return false;
+    if (suites    && (im.suites   ||0) < suites)     return false;
+    if (banheiros && (im.banheiros||0) < banheiros)  return false;
+    if (salas     && (im.salas    ||0) < salas)      return false;
+    if (cozinhas  && (im.cozinhas ||0) < cozinhas)   return false;
+    if (vagas     && (im.vagas    ||0) < vagas)      return false;
+    if (varandas  && (im.varandas ||0) < varandas)   return false;
+    if (andares   && (im.andares  ||0) < andares)    return false;
+    if (tamanho   && (im.tamanho_m2||0) < tamanho)  return false;
+    if (pets === 'true'  && !im.aceita_pets)  return false;
+    if (pets === 'false' &&  im.aceita_pets)  return false;
+    if (precoMin  && im.preco < precoMin)             return false;
+    if (precoMax !== Infinity && im.preco > precoMax) return false;
+    return true;
+  });
+
+  currentCarouselPage = 0;
+  document.getElementById('home-section-label').textContent =
+    filteredImoveis.length < allImoveis.length
+      ? `Sugestões filtradas (${filteredImoveis.length} de ${allImoveis.length})`
+      : 'Sugestões';
+
+  const pills = [];
+  if (finalidade) pills.push({label: finalidade,          field:'f-finalidade'});
+  if (tipo)       pills.push({label: tipo,                field:'f-tipo'});
+  if (loc)        pills.push({label: `Região: ${loc}`,   field:'f-localizacao'});
+  if (quartos)    pills.push({label:`${quartos}+ quartos`,field:'f-quartos'});
+  if (suites)     pills.push({label:`${suites}+ suítes`, field:'f-suites'});
+  if (banheiros)  pills.push({label:`${banheiros}+ ban`, field:'f-banheiros'});
+  if (vagas)      pills.push({label:`${vagas}+ vagas`,   field:'f-vagas'});
+  if (tamanho)    pills.push({label:`≥${tamanho}m²`,     field:'f-tamanho'});
+  if (pets==='true')  pills.push({label:'Aceita pets',   field:'f-pets'});
+  if (pets==='false') pills.push({label:'Sem pets',      field:'f-pets'});
+  if (precoMin)       pills.push({label:`Mín: ${fmtBRL(precoMin)}`, field:'f-preco-min'});
+  if (precoMax!==Infinity) pills.push({label:`Máx: ${fmtBRL(precoMax)}`, field:'f-preco-max'});
+
+  document.getElementById('filter-tags').innerHTML = pills.map(p =>
+    `<button class="filter-tag-pill" onclick="removeFilterTag('${p.field}')">✕ ${p.label}</button>`
+  ).join('');
+
+  renderCarousel();
+  closeFilter();
+}
+
+function clearFilters() {
+  ['f-finalidade','f-tipo','f-localizacao','f-quartos','f-suites','f-lazer','f-salas','f-cozinhas','f-vagas','f-varandas','f-andares','f-banheiros','f-tamanho','f-pets','f-cond','f-preco-min','f-preco-max'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  filteredImoveis = allImoveis;
+  currentCarouselPage = 0;
+  document.getElementById('home-section-label').textContent = 'Sugestões';
+  document.getElementById('filter-tags').innerHTML = '';
+  renderCarousel();
+  closeFilter();
+}
+
+// ─── IA SEARCH ─────────────────────────────
+async function doIASearch() {
+  const q = document.getElementById('home-ia-input').value.trim();
+  if (!q) return;
+  const {ok, data} = await api(`/imoveis/busca-ia?pergunta=${encodeURIComponent(q)}`);
+  if (ok) {
+    document.getElementById('ia-msg').textContent = data.mensagem_ia || 'Aqui estão os resultados!';
+    const resultados = data.resultados || [];
+    if (resultados.length) {
+      allImoveis = [...allImoveis, ...resultados.filter(r => !allImoveis.find(a => a._id === r._id))];
+    }
+    document.getElementById('ia-result-grid').innerHTML = (resultados.length > 0)
+      ? resultados.map(im => propertyCardHTML(im, 'page-ia-result')).join('')
+      : '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔍</div><p>Nenhum resultado. Tente uma descrição diferente.</p></div>';
+    showPage('page-ia-result');
+  }
+}
+
+async function doClientIASearch() {
+  const q = document.getElementById('client-ia-input').value.trim();
+  if (!q) return;
+  const {ok, data} = await api(`/imoveis/busca-ia?pergunta=${encodeURIComponent(q)}`);
+  if (ok) {
+    document.getElementById('client-ia-msg').textContent = data.mensagem_ia || 'Aqui estão os resultados!';
+    const resultados = data.resultados || [];
+    document.getElementById('client-ia-grid').innerHTML = (resultados.length > 0)
+      ? resultados.map(im => propertyCardHTML(im, 'page-client-ia-result')).join('')
+      : '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🔍</div><p>Nenhum resultado encontrado.</p></div>';
+    showPage('page-client-ia-result');
+  }
+}
+
+async function sendSpecialistLead() {
+  toast('Mensagem enviada! Em breve um especialista entrará em contato.');
+  document.getElementById('pub-specialist-popup')?.classList.add('hidden');
+  document.getElementById('client-specialist-popup')?.classList.add('hidden');
+}
+
+// ─── AUTH ────────────────────────────────────
+function setLoginRole(role) {
+  loginRole = role;
+  document.getElementById('login-role-cliente').classList.toggle('active', role === 'cliente');
+  document.getElementById('login-role-pro').classList.toggle('active', role === 'corretor');
+}
+
+function setCadRole(role) {
+  cadRole = role;
+  document.getElementById('cad-role-cliente').classList.toggle('active', role === 'cliente');
+  document.getElementById('cad-role-pro').classList.toggle('active', role === 'corretor');
+  document.getElementById('cad-creci-group').style.display = role === 'corretor' ? 'block' : 'none';
+}
+
+async function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const senha = document.getElementById('login-senha').value;
+  if (!email || !senha) { showAlert('login-alert', 'Preencha e-mail e senha.', false); return; }
+  const {ok, status, data} = await api('/login', {method:'POST', body: JSON.stringify({email, password: senha})});
+  if (ok) {
+    // ── ROLE GUARD: salva role escolhida na tela de login ──
+    const userRole = loginRole;
+    currentUser = {...data, role: userRole};
+    sessionStorage.setItem('locus_user', JSON.stringify(currentUser));
+    toast('Bem-vindo(a), ' + (data.name || 'usuário') + '!');
+    if (userRole === 'corretor') {
+      loadKanbanFromStorage();  // restaurar kanbans
+      loadProDashboard();
+      showPage('page-pro-dashboard');
+    } else {
+      updateClientWelcome();
+      showPage('page-client-menu');
+    }
+  } else if (status === 403) {
+    showAlert('login-alert', '⚠️ Conta inativa. Verifique seu e-mail.', false);
+  } else {
+    showAlert('login-alert', '❌ E-mail ou senha incorretos.', false);
+  }
+}
+
+async function doCadastro() {
+  const nome = document.getElementById('cad-nome').value.trim();
+  const email = document.getElementById('cad-email').value.trim();
+  const senha = document.getElementById('cad-senha').value;
+  const creci = document.getElementById('cad-creci').value;
+  const terms = document.getElementById('cad-terms').checked;
+  if (!nome || !email || !senha) { showAlert('cad-alert', 'Preencha todos os campos.', false); return; }
+  if (!terms) { showAlert('cad-alert', 'Aceite os termos de uso.', false); return; }
+  const payload = {nome, email, password: senha, role: cadRole};
+  if (creci) payload.creci = creci;
+  const {ok, data} = await api('/signup', {method:'POST', body: JSON.stringify(payload)});
+  if (ok) {
+    pendingEmail = email;
+    toast('Conta criada! Verifique seu e-mail.');
+    showPage('page-verify');
+  } else {
+    showAlert('cad-alert', data.detail || 'Erro ao criar conta.', false);
+  }
+}
+
+async function doVerify() {
+  const code = document.getElementById('verify-code').value.trim();
+  const {ok, data} = await api('/verify', {method:'POST', body: JSON.stringify({email: pendingEmail, code})});
+  if (ok) { toast('Conta ativada! Faça login.'); showPage('page-login'); }
+  else { showAlert('verify-alert', data.detail || 'Código inválido.', false); }
+}
+
+function forgotStep2() {
+  document.getElementById('forgot-step-1').style.display = 'none';
+  document.getElementById('forgot-step-2').style.display = 'block';
+  toast('Código enviado para o e-mail (use 123456 para teste).');
+}
+function forgotStep3() {
+  document.getElementById('forgot-step-2').style.display = 'none';
+  document.getElementById('forgot-step-3').style.display = 'block';
+}
+
+function doLogout() {
+  currentUser = null;
+  sessionStorage.removeItem('locus_user');
+  showPage('page-home');
+  toast('Sessão encerrada.');
+}
+
+// ─── PRO DASHBOARD ──────────────────────────
+async function loadProDashboard() {
+  if (!currentUser) return;
+  loadKanbanFromStorage();   // garante que os dados estão carregados
+  updateKpiConversoes();     // preenche KPIs locais
+  const {ok, data} = await api(`/dashboard/resumo/${currentUser.id}`);
+  if (ok) {
+    document.getElementById('kpi-leads').textContent = data.total_leads ?? '—';
+    document.getElementById('kpi-novos').textContent = data.novos_leads ?? '—';
+    document.getElementById('kpi-imoveis').textContent = data.imoveis_ativos ?? '—';
+  }
+}
+
+function calcDashSim() {
+  const v = parseFloat(document.getElementById('dash-sim-valor').value) || 0;
+  const total = v * 0.05;
+  document.getElementById('ds-total').textContent = fmtBRL(total);
+  document.getElementById('ds-imob').textContent = fmtBRL(total * 0.40);
+  document.getElementById('ds-capt').textContent = fmtBRL(total * 0.30);
+  document.getElementById('ds-venda').textContent = fmtBRL(total * 0.30);
+}
+function calcSim() {
+  const v = parseFloat(document.getElementById('sim-valor').value) || 0;
+  const total = v * 0.05;
+  document.getElementById('sim-total').textContent = fmtBRL(total);
+  document.getElementById('sim-imob').textContent = fmtBRL(total * 0.40);
+  document.getElementById('sim-capt').textContent = fmtBRL(total * 0.30);
+  document.getElementById('sim-venda').textContent = fmtBRL(total * 0.30);
+}
+
+// ─── LEADS ──────────────────────────────────
+async function loadProLeads() {
+  showPage('page-pro-leads');
+  if (!currentUser) return;
+  const {ok, data} = await api(`/leads/lista/${currentUser.id}`);
+  if (ok) {
+    leadsData = data;
+    renderLeads(data);
+  } else {
+    document.getElementById('leads-list').innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>Nenhum lead encontrado.</p></div>';
+  }
+}
+
+function renderLeads(leads) {
+  const el = document.getElementById('leads-list');
+  if (!leads.length) { el.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>Nenhum lead encontrado.</p></div>'; return; }
+  el.innerHTML = leads.map((l, i) => `
+    <div class="lead-item">
+      <div>
+        <div class="lead-name">Lead ${i+1} — ${l.nome || 'Sem nome'}</div>
+        <div class="lead-info">
+          <span>📧 ${l.email || '—'}</span>
+          <span>📞 ${l.telefone || '—'}</span>
+          ${l.mensagem ? `<span>💬 ${l.mensagem}</span>` : ''}
+        </div>
+      </div>
+      <span class="lead-status">${l.status || 'Novo'}</span>
+    </div>
+  `).join('');
+}
+
+function filterLeads() {
+  const q = document.getElementById('lead-busca').value.toLowerCase();
+  const filtered = leadsData.filter(l => (l.nome||'').toLowerCase().includes(q) || (l.email||'').toLowerCase().includes(q));
+  renderLeads(filtered);
+}
+
+async function submitNovoLead() {
+  const payload = {
+    nome: document.getElementById('nl-nome').value,
+    email: document.getElementById('nl-email').value,
+    telefone: document.getElementById('nl-tel').value,
+    mensagem: document.getElementById('nl-interesse').value,
+    corretor_id: currentUser?.id || 'geral',
+    status: 'Novo', origem: 'Manual'
+  };
+  if (!payload.nome || !payload.email) { showAlert('novo-lead-alert', 'Preencha nome e e-mail.', false); return; }
+  const {ok} = await api('/leads/enviar', {method:'POST', body: JSON.stringify(payload)});
+  if (ok) { toast('Lead cadastrado!'); showPage('page-pro-leads'); loadProLeads(); }
+  else { showAlert('novo-lead-alert', 'Erro ao cadastrar lead.', false); }
+}
+
+// ─── MEUS IMÓVEIS ───────────────────────────
+async function loadProImoveis() {
+  showPage('page-pro-imoveis');
+  const {ok, data} = await api('/imoveis');
+  if (ok) {
+    const myImoveis = currentUser ? data.filter(im => im.corretor_id === currentUser.id) : data.slice(0,8);
+    const grid = document.getElementById('pro-imoveis-grid');
+    grid.innerHTML = myImoveis.length
+      ? myImoveis.map(im => propertyCardHTML(im, 'page-pro-imoveis')).join('')
+      : '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🏠</div><p>Nenhum imóvel cadastrado ainda.</p></div>';
+  }
+}
+
+// ─── ANÚNCIOS DE CLIENTES ───────────────────
+async function loadProClientListings() {
+  showPage('page-pro-client-listings');
+  const {ok, data} = await api('/imoveis');
+  const grid = document.getElementById('client-listings-grid');
+  if (ok && data.length) {
+    grid.innerHTML = data.slice(0,8).map(im => propertyCardHTML(im)).join('');
+  } else {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📦</div><p>Nenhum anúncio de cliente ainda.</p></div>';
+  }
+}
+
+// ─── FAVORITOS ──────────────────────────────
+async function loadFavoritos() {
+  showPage('page-client-favoritos');
+  if (!currentUser) return;
+  const {ok, data} = await api(`/favoritos/${currentUser.id}`);
+  const grid = document.getElementById('favoritos-grid');
+  if (ok && data.length) {
+    const imovelIds = data.map(f => f.imovel_id);
+    const favs = allImoveis.filter(im => imovelIds.includes(im._id));
+    grid.innerHTML = favs.length
+      ? favs.map(im => propertyCardHTML(im, 'page-client-favoritos')).join('')
+      : '<div class="empty-state"><div class="empty-icon">❤️</div><p>Você ainda não favoritou nenhum imóvel.</p></div>';
+  } else {
+    grid.innerHTML = '<div class="empty-state"><div class="empty-icon">❤️</div><p>Você ainda não favoritou nenhum imóvel.</p></div>';
+  }
+}
+
+// ─── ESPECIALISTAS ──────────────────────────
+async function loadEspecialistas() {
+  showPage('page-client-especialistas');
+  const {ok, data} = await api('/corretores');
+  const grid = document.getElementById('especialistas-grid');
+  if (ok && data.length) {
+    grid.innerHTML = data.map(e => `
+      <div class="specialist-card">
+        <div class="specialist-avatar">👤</div>
+        <div class="specialist-name">${e.nome || e.full_name || 'Especialista'}</div>
+        <div class="specialist-desc">${e.especialidade || 'Imóveis residenciais e comerciais'}</div>
+        <a class="btn btn-primary btn-full" href="https://wa.me/${(e.whatsapp||'').replace(/\D/g,'')}?text=Olá,%20gostaria%20de%20falar%20sobre%20um%20imóvel" target="_blank">Chamar no Whatsapp</a>
+      </div>
+    `).join('');
+  } else {
+    // Fallback with mock data
+    grid.innerHTML = [
+      {nome:'Ana Lima', desc:'Especialista em apartamentos'},
+      {nome:'Carlos Souza', desc:'Especialista em casas e condomínios'},
+      {nome:'Marta Silva', desc:'Especialista em imóveis comerciais'},
+    ].map(e => `
+      <div class="specialist-card">
+        <div class="specialist-avatar">👤</div>
+        <div class="specialist-name">${e.nome}</div>
+        <div class="specialist-desc">${e.desc}</div>
+        <a class="btn btn-primary btn-full" href="#" onclick="toast('WhatsApp em breve!')">Chamar no Whatsapp</a>
+      </div>
+    `).join('');
+  }
+}
+
+// ─── ANÚNCIO DO CLIENTE ─────────────────────
+async function submitAnuncio() {
+  const preco = parseFloat(document.getElementById('an-preco').value);
+  if (!preco || preco <= 0) { showAlert('anuncio-alert', 'Informe um preço válido.', false); return; }
+  const payload = {
+    cliente_id: currentUser?.id || 'anonimo',
+    titulo: document.getElementById('an-titulo').value || 'Imóvel para anunciar',
+    descricao: document.getElementById('an-desc').value || '',
+    localizacao: document.getElementById('an-localizacao').value || '',
+    preco,
+    condominio: parseFloat(document.getElementById('an-cond').value) || 0,
+    finalidade: document.getElementById('an-finalidade').value,
+    tipo_imovel: document.getElementById('an-tipo').value,
+    tamanho_m2: parseFloat(document.getElementById('an-tamanho').value) || 0,
+    quartos: parseInt(document.getElementById('an-quartos').value) || 0,
+    suites: parseInt(document.getElementById('an-suites').value) || 0,
+    banheiros: parseInt(document.getElementById('an-banheiros').value) || 0,
+    vagas: parseInt(document.getElementById('an-vagas').value) || 0,
+    salas: parseInt(document.getElementById('an-salas').value) || 0,
+    cozinhas: parseInt(document.getElementById('an-cozinhas').value) || 0,
+    varandas: parseInt(document.getElementById('an-varandas').value) || 0,
+    aceita_pets: document.getElementById('an-pets').value === 'true',
+  };
+  const {ok} = await api('/anuncios-cliente/enviar', {method:'POST', body: JSON.stringify(payload)});
+  if (ok) { showPage('page-anuncio-ok'); }
+  else { showAlert('anuncio-alert', 'Erro ao enviar anúncio.', false); }
+}
+
+// ─── KANBAN ─────────────────────────────────
+const KANBAN_CONVERSOES_COLS = [
+  {id:'entrada', title:'Entrada', sub:'Leads Curiosos / Leads frios'},
+  {id:'qualificados', title:'Leads Qualificados', sub:'Intenção real detectada'},
+  {id:'visita', title:'Em visita', sub:'Negociação Ativa'},
+  {id:'conversao', title:'Conversão final', sub:'Prontos para o Funil de vendas'},
+  {id:'fora', title:'Fora do escopo', sub:'Negócio que não deu certo'},
+];
+const KANBAN_FUNIL_COLS = [
+  {id:'novos', title:'Novos leads', sub:'Leads frios'},
+  {id:'qualif', title:'Leads Qualificados', sub:'Intenção real detectada'},
+  {id:'visita', title:'Em visita', sub:'Negociação Ativa'},
+  {id:'fechamento', title:'Conversão final', sub:'Fechamento'},
+  {id:'falhou', title:'Falhou', sub:'Negócio que não deu certo'},
+];
+
+// ── DRAG STATE ──
+let dragCard = null;
+let dragSrcKey = null;
+let dragSrcColId = null;
+let dragSrcBoard = null;
+let dragSrcIdx = null;
+
+function buildKanban(containerId, cols, storeKey) {
+  if (!kanbanData[storeKey]) kanbanData[storeKey] = {};
+  cols.forEach(c => { if (!kanbanData[storeKey][c.id]) kanbanData[storeKey][c.id] = []; });
+
+  const container = document.getElementById(containerId);
+  container.innerHTML = cols.map(col => {
+    const isLastConversao = storeKey === 'conversoes' && col.id === 'conversao';
+    const cards = (kanbanData[storeKey][col.id] || []);
+    return `
+    <div class="kanban-column"
+      ondragover="kanbanDragOver(event,'${containerId}','${col.id}','${storeKey}')"
+      ondragleave="kanbanDragLeave(event)"
+      ondrop="kanbanDrop(event,'${containerId}','${col.id}','${storeKey}')">
+      <div class="kanban-col-header">
+        <div class="kanban-col-title">${col.title}</div>
+        <div class="kanban-col-sub">${col.sub}</div>
+      </div>
+      <div id="${containerId}-${col.id}" style="flex:1;display:flex;flex-direction:column;gap:8px;min-height:40px;">
+        ${cards.map((card, idx) => `
+          <div class="kanban-card"
+            draggable="true"
+            ondragstart="kanbanDragStart(event,'${containerId}','${col.id}','${storeKey}',${idx})"
+            ondragend="kanbanDragEnd(event)">
+            <div style="font-weight:600;margin-bottom:4px;">${card.nome || card.titulo || 'Card'}</div>
+            ${card.origem ? `<div style="font-size:11px;color:var(--text-muted);">📍 ${card.origem}</div>` : ''}
+            ${card.score ? `<div style="font-size:11px;color:var(--text-muted);">⭐ Score: ${card.score}/5</div>` : ''}
+            ${card.valor ? `<div style="font-size:11px;color:var(--slate);">💰 R$ ${Number(card.valor).toLocaleString('pt-BR')}</div>` : ''}
+            ${card.passo ? `<div style="font-size:11px;color:var(--text-muted);">➡️ ${card.passo}</div>` : ''}
+            ${isLastConversao ? `<button class="btn btn-primary btn-sm" style="margin-top:8px;width:100%;font-size:11px;" onclick="promoverParaFunil(${idx},'${col.id}','${storeKey}')">🚀 Promover para Funil</button>` : ''}
+
+            <!--Novos botões para editar ou excluir um card-->
+            <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: flex-end; border-top: 1px solid var(--bg-panel); padding-top: 8px;">
+              <button onclick="editarCardPrompt('${card._id}', '${idx}', '${col.id}', '${storeKey}')" style="background: none; border: none; cursor: pointer; font-size: 13px;" title="Editar">✏️</button>
+              <button onclick="deletarCardDoKanban('${card._id}', '${idx}', '${col.id}', '${storeKey}')" style="background: none; border: none; cursor: pointer; font-size: 13px; color: var(--error);" title="Excluir">🗑️</button>
+            </div>.
+          </div>
+        `).join('')}
+      </div>
+      <button class="btn btn-primary btn-sm btn-full" style="margin-top:8px;" onclick="openKanbanModal('${containerId}','${col.id}','${storeKey}')">+ Novo Card</button>
+    </div>`;
+  }).join('');
+}
+
+function kanbanDragStart(e, board, colId, storeKey, idx) {
+  dragCard = kanbanData[storeKey][colId][idx];
+  dragSrcKey = storeKey;
+  dragSrcColId = colId;
+  dragSrcBoard = board;
+  dragSrcIdx = idx;
+  e.currentTarget.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+function kanbanDragEnd(e) { e.currentTarget.classList.remove('dragging'); }
+function kanbanDragOver(e, board, colId, storeKey) {
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'move';
+  e.currentTarget.classList.add('drag-over');
+}
+function kanbanDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+function kanbanDrop(e, board, colId, storeKey) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  if (!dragCard || (dragSrcKey === storeKey && dragSrcColId === colId)) return;
+  // Remove from source
+  kanbanData[dragSrcKey][dragSrcColId].splice(dragSrcIdx, 1);
+  // Add to dest (same board data store)
+  if (!kanbanData[storeKey][colId]) kanbanData[storeKey][colId] = [];
+  kanbanData[storeKey][colId].push(dragCard);
+  dragCard = null;
+  saveKanbanToStorage();
+  updateKpiConversoes();
+  buildKanban(board, storeKey === 'conversoes' ? KANBAN_CONVERSOES_COLS : KANBAN_FUNIL_COLS, storeKey);
+  toast('Card movido!');
+}
+
+// 2.4 – Promover lead do Fluxo de Conversão para o Funil de Vendas
+function promoverParaFunil(idx, colId, storeKey) {
+  const card = kanbanData[storeKey][colId][idx];
+  if (!card) return;
+  if (!kanbanData['funil']['novos']) kanbanData['funil']['novos'] = [];
+  kanbanData['funil']['novos'].push({
+    titulo: card.nome || 'Lead promovido',
+    origem: card.origem || '',
+    passo: 'Iniciando negociação',
+    promovido_em: new Date().toLocaleDateString('pt-BR')
+  });
+  kanbanData[storeKey][colId].splice(idx, 1);
+  conversoesTriggerCount++;
+  saveKanbanToStorage();
+  updateKpiConversoes();
+  buildKanban('kanban-conversoes', KANBAN_CONVERSOES_COLS, 'conversoes');
+  toast('Lead promovido para o Funil de Vendas! ✅');
+}
+
+function openKanbanModal(board, colId, storeKey) {
+  const isConv = storeKey === 'conversoes';
+  document.getElementById('modal-kanban-title').textContent = isConv ? 'Novo Card de Conversão' : 'Novo Card de Venda';
+  document.getElementById('modal-kanban-body').innerHTML = isConv ? `
+    <div class="form-group"><label class="form-label">Nome do Lead</label><input class="form-control" id="kc-nome" placeholder="Ex: Instagram, Site, WhatsApp..."></div>
+    <div class="form-group"><label class="form-label">Origem do Lead</label><input class="form-control" id="kc-origem"></div>
+    <div class="form-group"><label class="form-label">Resumo de interesse</label><input class="form-control" id="kc-interesse"></div>
+    <div class="form-group"><label class="form-label">Score (1-5)</label><input class="form-control" id="kc-score" type="number" min="1" max="5"></div>
+    <div class="form-group"><label class="form-label">Descrição</label><input class="form-control" id="kc-desc"></div>
+    <button class="btn btn-primary btn-full" onclick="addKanbanCard('${board}','${colId}','${storeKey}',true)">Criar novo card</button>
+  ` : `
+    <div class="form-group"><label class="form-label">Título do negócio</label><input class="form-control" id="kf-titulo"></div>
+    <div class="form-group"><label class="form-label">Valor da Transação (R$)</label><input class="form-control" id="kf-valor" type="number"></div>
+    <div class="form-group"><label class="form-label">Próximo passo</label><input class="form-control" id="kf-passo"></div>
+    <div class="form-group"><label class="form-label">Comissão estimada (R$)</label><input class="form-control" id="kf-comissao" type="number"></div>
+    <div class="form-group"><label class="form-label">Descrição</label><input class="form-control" id="kf-desc"></div>
+    <button class="btn btn-primary btn-full" onclick="addKanbanCard('${board}','${colId}','${storeKey}',false)">Criar novo card</button>
+  `;
+  document.getElementById('modal-kanban-card').classList.remove('hidden');
+}
+
+function addKanbanCard(board, colId, storeKey, isConv) {
+  const card = isConv
+    ? { nome: document.getElementById('kc-nome')?.value || 'Novo Lead', origem: document.getElementById('kc-origem')?.value }
+    : { titulo: document.getElementById('kf-titulo')?.value || 'Novo Negócio', valor: document.getElementById('kf-valor')?.value };
+  if (!kanbanData[storeKey][colId]) kanbanData[storeKey][colId] = [];
+  kanbanData[storeKey][colId].push(card);
+  saveKanbanToStorage();
+  updateKpiConversoes();
+  closeModal('modal-kanban-card');
+  buildKanban(board, isConv ? KANBAN_CONVERSOES_COLS : KANBAN_FUNIL_COLS, storeKey);
+  toast('Card criado!');
+}
+async function deletarCardDoKanban(cardId, idx, colId, storeKey) {
+  if (!confirm("Deseja realmente excluir este card do sistema?")) return;
+  
+  // Se o card ainda não tem _id real do banco, apenas remove da tela
+  if (!cardId || cardId === 'undefined') {
+    kanbanData[storeKey][colId].splice(idx, 1);
+    buildKanban(dragSrcBoard || (storeKey === 'conversoes' ? 'kanban-conversoes' : 'kanban-funil'), storeKey === 'conversoes' ? KANBAN_CONVERSOES_COLS : KANBAN_FUNIL_COLS, storeKey);
+    toast("Card local excluído!");
+    return;
+  }
+
+  // --- FUNÇÕES DE EDIÇÃO E EXCLUSÃO DO KANBAN ---
+
+// 1. Abre o Modal preenchido para edição
+function openEditKanbanModal(cardId, idx, colId, storeKey, board) {
+  const card = kanbanData[storeKey][colId][idx];
+  const isConv = storeKey === 'conversoes';
+  
+  document.getElementById('modal-kanban-title').textContent = isConv ? 'Editar Card de Conversão' : 'Editar Negócio';
+  
+  // Reaproveita a estrutura visual que você anexou na foto
+  document.getElementById('modal-kanban-body').innerHTML = isConv ? `
+    <div class="form-group"><label class="form-label">Nome do Lead</label><input class="form-control" id="kc-nome" value="${card.nome || card.titulo || ''}"></div>
+    <div class="form-group"><label class="form-label">Origem do Lead</label><input class="form-control" id="kc-origem" value="${card.origem || ''}"></div>
+    <div class="form-group"><label class="form-label">Resumo de interesse</label><input class="form-control" id="kc-interesse" value="${card.interesse || card.resumo || ''}"></div>
+    <div class="form-group"><label class="form-label">Score (1-5)</label><input class="form-control" id="kc-score" type="number" min="1" max="5" value="${card.score || ''}"></div>
+    <div class="form-group"><label class="form-label">Descrição</label><input class="form-control" id="kc-desc" value="${card.descricao || ''}"></div>
+    <button class="btn btn-primary btn-full" onclick="saveKanbanEdit('${cardId}', ${idx}, '${colId}', '${storeKey}', '${board}', true)">Salvar Alterações</button>
+  ` : `
+    <div class="form-group"><label class="form-label">Título do negócio</label><input class="form-control" id="kf-titulo" value="${card.titulo || card.nome || ''}"></div>
+    <div class="form-group"><label class="form-label">Valor da Transação (R$)</label><input class="form-control" id="kf-valor" type="number" value="${card.valor || ''}"></div>
+    <div class="form-group"><label class="form-label">Próximo passo</label><input class="form-control" id="kf-passo" value="${card.passo || ''}"></div>
+    <div class="form-group"><label class="form-label">Comissão estimada (R$)</label><input class="form-control" id="kf-comissao" type="number" value="${card.comissao || ''}"></div>
+    <div class="form-group"><label class="form-label">Descrição</label><input class="form-control" id="kf-desc" value="${card.descricao || ''}"></div>
+    <button class="btn btn-primary btn-full" onclick="saveKanbanEdit('${cardId}', ${idx}, '${colId}', '${storeKey}', '${board}', false)">Salvar Alterações</button>
+  `;
+  
+  document.getElementById('modal-kanban-card').classList.remove('hidden');
+}
+
+// 2. Salva as edições do Modal
+async function saveKanbanEdit(cardId, idx, colId, storeKey, board, isConv) {
+  const card = kanbanData[storeKey][colId][idx];
+  
+  if (isConv) {
+    card.nome = document.getElementById('kc-nome').value;
+    card.origem = document.getElementById('kc-origem').value;
+    card.interesse = document.getElementById('kc-interesse').value;
+    card.score = document.getElementById('kc-score').value;
+    card.descricao = document.getElementById('kc-desc').value;
+  } else {
+    card.titulo = document.getElementById('kf-titulo').value;
+    card.valor = document.getElementById('kf-valor').value;
+    card.passo = document.getElementById('kf-passo').value;
+    card.comissao = document.getElementById('kf-comissao').value;
+    card.descricao = document.getElementById('kf-desc').value;
+  }
+  
+  closeModal('modal-kanban-card');
+  buildKanban(board, isConv ? KANBAN_CONVERSOES_COLS : KANBAN_FUNIL_COLS, storeKey);
+  
+  // Comunicação com o backend (se o card já existir no banco)
+  if (cardId && cardId !== 'undefined') {
+     const {ok} = await api('/kanban/card/' + cardId, {
+        method: 'PUT',
+        body: JSON.stringify(card)
+     });
+     if(ok) toast('Card atualizado no banco de dados! 💾');
+     else toast('Erro ao atualizar no banco.', false);
+  } else {
+     toast('Card atualizado localmente! ✏️');
+  }
+}
+
+// 3. Exclui o Card
+async function deletarCardDoKanban(cardId, idx, colId, storeKey, board) {
+  if (!confirm("Deseja realmente excluir este card?")) return;
+  
+  // Remove da tela
+  kanbanData[storeKey][colId].splice(idx, 1);
+  buildKanban(board, storeKey === 'conversoes' ? KANBAN_CONVERSOES_COLS : KANBAN_FUNIL_COLS, storeKey);
+  
+  // Remove do banco de dados
+  if (cardId && cardId !== 'undefined') {
+    const { ok } = await api('/kanban/card/' + cardId, { method: 'DELETE' });
+    if (ok) toast("Card excluído com sucesso do banco! 🗑️");
+  } else {
+    toast("Card local excluído!");
+    saveKanbanToStorage();
+    updateKpiConversoes();
+  }
+}
+
+  // Bate no seu endpoint DELETE
+  const { ok } = await api(`/kanban/card/${cardId}`, { method: 'DELETE' });
+  if (ok) {
+    toast("Card excluído! 🗑️");
+    kanbanData[storeKey][colId].splice(idx, 1);
+    saveKanbanToStorage();
+    updateKpiConversoes();
+    buildKanban(dragSrcBoard || (storeKey === 'conversoes' ? 'kanban-conversoes' : 'kanban-funil'), storeKey === 'conversoes' ? KANBAN_CONVERSOES_COLS : KANBAN_FUNIL_COLS, storeKey);
+  } else {
+    toast("Erro ao excluir.", false);
+  }
+}
+
+function verDetalhesCard(idx, colId, storeKey) {
+  const card = kanbanData[storeKey][colId][idx];
+  if (!card) return;
+  const isConv = storeKey === 'conversoes';
+  document.getElementById('modal-kanban-title').textContent = '📋 Detalhes do Card';
+  const rows = [
+    ['Nome/Título', card.nome || card.titulo || '—'],
+    ['Origem', card.origem || '—'],
+    ['Interesse', card.interesse || '—'],
+    ['Score', card.score ? card.score + '/5' : '—'],
+    ['Valor', card.valor ? 'R$ ' + Number(card.valor).toLocaleString('pt-BR') : '—'],
+    ['Próximo Passo', card.passo || '—'],
+    ['Comissão', card.comissao ? 'R$ ' + Number(card.comissao).toLocaleString('pt-BR') : '—'],
+    ['Descrição', card.desc || '—'],
+    ['Promovido em', card.promovido_em || '—'],
+  ].filter(([,v]) => v !== '—');
+  document.getElementById('modal-kanban-body').innerHTML = `
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      ${rows.map(([k,v]) => `<tr><td style="padding:8px 10px;font-weight:600;color:var(--text-muted);border-bottom:1px solid var(--border);width:40%">${k}</td><td style="padding:8px 10px;border-bottom:1px solid var(--border);color:var(--navy)">${v}</td></tr>`).join('')}
+    </table>
+    <div style="display:flex;gap:8px;margin-top:16px;">
+      <button class="btn btn-outline btn-sm" style="flex:1;" onclick="editarCardPrompt('${card._id||'undefined'}',${idx},'${colId}','${storeKey}')">✏️ Editar</button>
+      <button class="btn btn-danger btn-sm" style="flex:1;" onclick="excluirCard('${card._id||'undefined'}',${idx},'${colId}','${storeKey}')">🗑️ Excluir</button>
+    </div>
+  `;
+  document.getElementById('modal-kanban-card').classList.remove('hidden');
+}
+
+function editarCardPrompt(cardId, idx, colId, storeKey) {
+  // Abre modal de edição completo
+  const card = kanbanData[storeKey][colId][idx];
+  if (!card) return;
+  const isConv = storeKey === 'conversoes';
+  document.getElementById('modal-kanban-title').textContent = '✏️ Editar Card';
+  document.getElementById('modal-kanban-body').innerHTML = isConv ? `
+    <div class="form-group"><label class="form-label">Nome do Lead</label><input class="form-control" id="edit-nome" value="${card.nome||''}"></div>
+    <div class="form-group"><label class="form-label">Origem</label><input class="form-control" id="edit-origem" value="${card.origem||''}"></div>
+    <div class="form-group"><label class="form-label">Resumo de interesse</label><input class="form-control" id="edit-interesse" value="${card.interesse||''}"></div>
+    <div class="form-group"><label class="form-label">Score (1-5)</label><input class="form-control" id="edit-score" type="number" min="1" max="5" value="${card.score||''}"></div>
+    <div class="form-group"><label class="form-label">Descrição</label><input class="form-control" id="edit-desc" value="${card.desc||''}"></div>
+    <button class="btn btn-primary btn-full" onclick="salvarEdicaoCard('${cardId}',${idx},'${colId}','${storeKey}',true)">Salvar alterações</button>
+  ` : `
+    <div class="form-group"><label class="form-label">Título do negócio</label><input class="form-control" id="edit-titulo" value="${card.titulo||''}"></div>
+    <div class="form-group"><label class="form-label">Valor da Transação (R$)</label><input class="form-control" id="edit-valor" type="number" value="${card.valor||''}"></div>
+    <div class="form-group"><label class="form-label">Próximo passo</label><input class="form-control" id="edit-passo" value="${card.passo||''}"></div>
+    <div class="form-group"><label class="form-label">Comissão estimada (R$)</label><input class="form-control" id="edit-comissao" type="number" value="${card.comissao||''}"></div>
+    <div class="form-group"><label class="form-label">Descrição</label><input class="form-control" id="edit-desc" value="${card.desc||''}"></div>
+    <button class="btn btn-primary btn-full" onclick="salvarEdicaoCard('${cardId}',${idx},'${colId}','${storeKey}',false)">Salvar alterações</button>
+  `;
+  document.getElementById('modal-kanban-card').classList.remove('hidden');
+}
+
+async function salvarEdicaoCard(cardId, idx, colId, storeKey, isConv) {
+  const card = kanbanData[storeKey][colId][idx];
+  if (!card) return;
+  if (isConv) {
+    card.nome = document.getElementById('edit-nome')?.value || card.nome;
+    card.origem = document.getElementById('edit-origem')?.value || '';
+    card.interesse = document.getElementById('edit-interesse')?.value || '';
+    card.score = document.getElementById('edit-score')?.value || '';
+    card.desc = document.getElementById('edit-desc')?.value || '';
+  } else {
+    card.titulo = document.getElementById('edit-titulo')?.value || card.titulo;
+    card.valor = document.getElementById('edit-valor')?.value || '';
+    card.passo = document.getElementById('edit-passo')?.value || '';
+    card.comissao = document.getElementById('edit-comissao')?.value || '';
+    card.desc = document.getElementById('edit-desc')?.value || '';
+  }
+  saveKanbanToStorage();
+  closeModal('modal-kanban-card');
+  buildKanban(storeKey === 'conversoes' ? 'kanban-conversoes' : 'kanban-funil', isConv ? KANBAN_CONVERSOES_COLS : KANBAN_FUNIL_COLS, storeKey);
+  toast('Card atualizado! ✏️');
+}
+
+// ─── PROFILE ────────────────────────────────
+function fillProProfile() {
+  if (!currentUser) return;
+  const n = document.getElementById('pro-prof-nome');
+  const e = document.getElementById('pro-prof-email');
+  const t = document.getElementById('pro-prof-tel');
+  const c = document.getElementById('pro-prof-creci');
+  if (n) n.value = currentUser.name || '';
+  if (e) e.value = currentUser.email || '';
+  if (t) t.value = currentUser.tel || '';
+  if (c) c.value = currentUser.creci || '';
+  // Restaurar foto se houver
+  const foto = currentUser.foto;
+  if (foto) {
+    const img = document.getElementById('avatar-img-pro');
+    const icon = document.getElementById('avatar-icon-pro');
+    if (img) { img.src = foto; img.style.display = 'block'; }
+    if (icon) icon.style.display = 'none';
+  }
+}
+
+function fillClientProfile() {
+  if (!currentUser) return;
+  const n = document.getElementById('prof-nome');
+  const e = document.getElementById('prof-email');
+  if (n) n.value = currentUser.name || '';
+  if (e) e.value = currentUser.email || '';
+  const foto = currentUser.foto;
+  if (foto) {
+    const img = document.getElementById('avatar-img-client');
+    const icon = document.getElementById('avatar-icon-client');
+    if (img) { img.src = foto; img.style.display = 'block'; }
+    if (icon) icon.style.display = 'none';
+  }
+}
+
+async function saveProfile() {
+  if (!currentUser) return;
+  const isPro = currentUser.role === 'corretor';
+  const nomeEl  = document.getElementById(isPro ? 'pro-prof-nome'  : 'prof-nome');
+  const emailEl = document.getElementById(isPro ? 'pro-prof-email' : 'prof-email');
+  const telEl   = document.getElementById(isPro ? 'pro-prof-tel'   : null);
+  const fotoEl  = document.getElementById(isPro ? 'avatar-img-pro' : 'avatar-img-client');
+  const creciEl = document.getElementById('pro-prof-creci');
+
+  if (!nomeEl?.value.trim()) { toast('Nome não pode ser vazio.', false); return; }
+
+  const payload = {};
+  if (nomeEl?.value)   payload.nome  = nomeEl.value.trim();
+  if (emailEl?.value)  payload.email = emailEl.value.trim();
+  if (telEl?.value)    payload.telefone = telEl.value.trim();
+  if (creciEl?.value)  payload.creci = creciEl.value.trim();
+  const fotoSrc = fotoEl?.src;
+  if (fotoSrc && fotoSrc.startsWith('data:')) payload.foto = fotoSrc;
+
+  const {ok} = await api(`/perfil/${currentUser.id}`, {
+    method: 'PUT',
+    body: JSON.stringify(payload)
+  });
+  if (ok) {
+    currentUser.name  = payload.nome  || currentUser.name;
+    currentUser.email = payload.email || currentUser.email;
+    if (payload.foto) currentUser.foto = payload.foto;
+    if (payload.creci) currentUser.creci = payload.creci;
+    if (payload.telefone) currentUser.tel = payload.telefone;
+    sessionStorage.setItem('locus_user', JSON.stringify(currentUser));
+    toast('Perfil atualizado com sucesso! ✅');
+  } else {
+    toast('Erro ao salvar. Verifique a API.', false);
+  }
+}
+
+function handleAvatarDrop(e, imgId) {
+  e.preventDefault();
+  const file = e.dataTransfer.files[0];
+  if (!file || !file.type.startsWith('image/')) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const img = document.getElementById(imgId);
+    const icon = document.getElementById(imgId.replace('avatar-img','avatar-icon'));
+    if (img) { img.src = ev.target.result; img.style.display = 'block'; }
+    if (icon) icon.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+// ─── AVATAR PREVIEW (1.2) ──────────────────────
+function previewAvatar(input, imgId) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = document.getElementById(imgId);
+    const icon = document.getElementById(imgId.replace('avatar-img','avatar-icon'));
+    if (img) { img.src = e.target.result; img.style.display = 'block'; }
+    if (icon) icon.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+// ─── UPLOAD DROP ZONE (2.3) ────────────────────
+function handleDragOver(e, zoneId) {
+  e.preventDefault();
+  e.stopPropagation();
+  document.getElementById(zoneId).classList.add('drag-active');
+}
+function handleDragLeave(e, zoneId) {
+  document.getElementById(zoneId).classList.remove('drag-active');
+}
+function handleDrop(e, zoneId, thumbsId) {
+  e.preventDefault();
+  e.stopPropagation();
+  document.getElementById(zoneId).classList.remove('drag-active');
+  const files = e.dataTransfer.files;
+  renderThumbs(files, thumbsId);
+}
+function handleFileSelect(input, thumbsId) {
+  renderThumbs(input.files, thumbsId);
+}
+function renderThumbs(files, thumbsId) {
+  const container = document.getElementById(thumbsId);
+  if (!container) return;
+  Array.from(files).forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'thumb-placeholder';
+      wrapper.style.cssText = 'position:relative;overflow:hidden;';
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.style.cssText = 'width:100%;height:100%;object-fit:cover;position:absolute;inset:0;border-radius:6px;';
+      const x = document.createElement('span');
+      x.className = 'thumb-x';
+      x.textContent = '✕';
+      x.onclick = () => wrapper.remove();
+      wrapper.appendChild(img);
+      wrapper.appendChild(x);
+      container.appendChild(wrapper);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// ─── CLIENT WELCOME MSG ────────────────────────
+function updateClientWelcome() {
+  const el = document.getElementById('client-welcome-msg');
+  if (el && currentUser) el.textContent = `Olá, ${currentUser.name || 'usuário'}! O que você deseja fazer?`;
+}
+
+// ─── LOGOUT / DELETE ACCOUNT ─────────────────
+function doLogout() {
+  currentUser = null;
+  sessionStorage.removeItem('locus_user');
+  showPage('page-home');
+  toast('Sessão encerrada. Até logo!');
+}
+
+async function deleteAccount() {
+  if (!confirm('⚠️ Tem certeza? Esta ação elimina permanentemente sua conta e todos os dados. Não pode ser desfeita.')) return;
+  if (!currentUser) return;
+  const {ok} = await api(`/perfil/${currentUser.id}`, {method:'DELETE'});
+  if (ok) {
+    try { localStorage.removeItem('kanban_' + currentUser.id); } catch(e) {}
+    doLogout();
+    toast('Conta eliminada com sucesso.');
+  } else {
+    toast('Erro ao eliminar conta. Verifique a API.', false);
+  }
+}
+
+function isLeadAntigo(lead) {
+  const d = lead.created_at || lead.criado_em;
+  if (!d) return false;
+  return (Date.now() - new Date(d).getTime()) > 7 * 24 * 60 * 60 * 1000;
+}
+
+// ─── UTILITIES ──────────────────────────────
+function showAlert(id, msg, ok=true) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = `<div class="alert ${ok?'alert-success':'alert-error'}">${msg}</div>`;
+  setTimeout(() => el.innerHTML = '', 5000);
+}
+
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+// ─── INIT ────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // Restaurar sessão existente
+  const saved = sessionStorage.getItem('locus_user');
+  if (saved) {
+    try { currentUser = JSON.parse(saved); } catch(e) {}
+  }
+  if (currentUser) loadKanbanFromStorage();
+  loadImoveis();
+});
+
+// ── INTERCEPT showPage: role guard + kanban rebuild ──
+const _origShowPage = showPage;
+window.showPage = function(id) {
+  // Role guard
+  const proPages = ['page-pro-dashboard','page-pro-leads','page-pro-novo-lead','page-pro-imoveis',
+    'page-pro-novo-imovel','page-pro-client-listings','page-pro-kanban-conversoes',
+    'page-pro-kanban-funil','page-pro-simulador','page-pro-profile'];
+  const clientPages = ['page-client-menu','page-client-ia','page-client-ia-result',
+    'page-client-favoritos','page-client-anuncio','page-anuncio-ok',
+    'page-client-especialistas','page-client-profile'];
+
+  if (currentUser) {
+    if (currentUser.role === 'cliente' && proPages.includes(id)) {
+      toast('Acesso restrito a profissionais.', false);
+      showPage('page-client-menu');
+      return;
+    }
+    if (currentUser.role === 'corretor' && clientPages.includes(id)) {
+      // Corretores PODEM navegar na vitrine pública
+      if (!['page-client-ia','page-client-ia-result'].includes(id)) {
+        // Não bloqueia, mas redireciona menu
+      }
+    }
+  }
+
+  _origShowPage(id);
+  if (id === 'page-pro-kanban-conversoes') buildKanban('kanban-conversoes', KANBAN_CONVERSOES_COLS, 'conversoes');
+  if (id === 'page-pro-kanban-funil') buildKanban('kanban-funil', KANBAN_FUNIL_COLS, 'funil');
+  if (id === 'page-pro-dashboard' && currentUser) loadProDashboard();
+  if (id === 'page-pro-profile' && currentUser) fillProProfile();
+  if (id === 'page-client-profile' && currentUser) fillClientProfile();
+};
+</script>
+</body>
+</html>
